@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO Office toolkit · market entry for medicine access · demo</title>
+<meta name="description" content="A CEO office toolkit: a prioritised research agenda, top-down and bottom-up market sizing with World Bank data, a country assessment, a decision paper generated from the model, and the operating cadence with a grants tracker.">
+<style>
+:root{--ink:#1c2333;--muted:#5d6577;--line:#e3e6ee;--bg:#f5f6fa;--card:#fff;--blue:#2f5fb3;--blue-l:#e9f0fb;--green:#1f8a5b;--green-l:#e5f4ec;--amber:#b7791f;--amber-l:#fdf3e1;--red:#c0392b;--red-l:#fbe9e7;--grey-l:#eef0f4;--ev:#1f6f8b;--ev-l:#e3f1f6;--as:#7a4fb3;--as-l:#f1eafb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{background:#18223a;color:#fff;padding:22px 28px 0}
+.hwrap{max-width:1180px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.sub{color:#b9c3d8;font-size:13.5px;margin-top:4px}
+.badge-demo{font-size:12px;background:#2b3a5e;color:#cfd8ea;padding:4px 10px;border-radius:20px}
+nav{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9c3d8;font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:22px 28px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+h2{font-size:17px;margin:0 0 4px}
+h3{font-size:14px;margin:14px 0 6px}
+.lead{color:var(--muted);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;padding:8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th .tag{display:inline-block;margin:3px 0 0}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.p-green{background:var(--green-l);color:var(--green)}.p-amber{background:var(--amber-l);color:var(--amber)}.p-red{background:var(--red-l);color:var(--red)}.p-blue{background:var(--blue-l);color:var(--blue)}.p-grey{background:var(--grey-l);color:var(--muted)}
+.ev{background:var(--ev-l);color:var(--ev)}.as{background:var(--as-l);color:var(--as)}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:4px;vertical-align:1px}
+.note{background:var(--blue-l);border-radius:10px;padding:10px 14px;font-size:13px;color:#29426e;margin-bottom:16px}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px}
+.ctrl label{font-size:12.5px;color:var(--muted);display:block}
+.ctrl input[type=range]{width:100%}
+.ctrl b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
+.seg button.on{background:var(--blue);color:#fff}
+.bar{height:6px;background:var(--grey-l);border-radius:4px;overflow:hidden;margin-top:4px;width:90px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.memo{max-width:760px}
+.memo p{margin:0 0 10px}
+.memo ul,.memo ol{margin:0 0 10px;padding-left:20px}
+.memo li{margin-bottom:5px}
+.small{font-size:12.5px;color:var(--muted)}
+.kpi .v{font-size:26px;font-weight:700}.kpi .l{color:var(--muted);font-size:13px}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:12.5px}
+footer a,.small a{color:var(--blue)}
+.hide{display:none}
+.answer{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.answer a{color:var(--blue);font-weight:600;white-space:nowrap;cursor:pointer}
+.brief p{margin:0 0 8px}.brief ul{margin:0 0 8px;padding-left:20px}.brief li{margin-bottom:4px}
+@media(max-width:900px){.grid2,.grid3,.ctrl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div class="brand">
+  <div><h1>CEO Office toolkit</h1>
+  <div class="sub">Meridian Health Access (fictional) · question of the quarter: where do we launch demand aggregation first?</div></div>
+  <span class="badge-demo">Demo · Ferdinando Zanardi</span>
+ </div>
+ <nav id="nav">
+  <button data-t="agenda" class="on">Research agenda</button>
+  <button data-t="sizing">Market sizing</button>
+  <button data-t="countries">Country assessment</button>
+  <button data-t="memo">Decision paper</button>
+  <button data-t="exec">Execution</button>
+  <button data-t="ops">CEO office operations</button>
+  <button data-t="sources">Sources</button>
+ </nav>
+</div></header>
+
+<main>
+<div class="answer" id="answer"></div>
+<section id="agenda">
+ <div class="note">The CEO office keeps one prioritised list of the strategic questions worth researching. Priority is value times urgency divided by effort. The top question is worked through in the next three tabs, from market sizing to a decision paper.</div>
+ <div class="card">
+  <h2>Strategic research agenda</h2>
+  <p class="lead">Scores from 1 to 5. Sorted by priority.</p>
+  <div style="overflow-x:auto"><table id="agendaTbl"><thead><tr><th>#</th><th>Question</th><th class="n">Value</th><th class="n">Urgency</th><th class="n">Effort</th><th class="n">Priority</th><th>Evidence needed</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section id="sizing" class="hide">
+ <div class="note">Every figure is tagged. <span class="pill ev">Evidence</span> comes from the World Bank, with source and year. <span class="pill as">Assumption</span> is ours and can be changed here. Top-down and bottom-up are built independently, then compared.</div>
+ <div class="card">
+  <h2>Assumptions</h2>
+  <p class="lead">Pick a scenario or move the sliders.</p>
+  <div class="seg" id="scen"><button data-s="cons">Conservative</button><button data-s="base" class="on">Base</button><button data-s="opt">Optimistic</button></div>
+  <div class="ctrl">
+   <div><label>Medicines share of health spending <span class="tag as">Assumption</span> <b id="vMed"></b></label><input type="range" id="aMed" min="10" max="40" step="1"></div>
+   <div><label>Share bought by facilities we can serve <span class="tag as">Assumption</span> <b id="vAddr"></b></label><input type="range" id="aAddr" min="10" max="60" step="1"></div>
+   <div><label>Facilities signed up by year 3, per country <span class="tag as">Assumption</span> <b id="vFac"></b></label><input type="range" id="aFac" min="100" max="2000" step="50"></div>
+   <div><label>Annual orders per facility at median spending <span class="tag as">Assumption</span> <b id="vOrd"></b></label><input type="range" id="aOrd" min="5000" max="100000" step="5000"></div>
+   <div><label>Flag the plan when it needs more than this market share <span class="tag as">Assumption</span> <b id="vCap"></b></label><input type="range" id="aCap" min="2" max="30" step="1"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Top-down against bottom-up</h2>
+  <p class="lead">Top-down is population times health spending per head times the two shares. Bottom-up is what the facilities we could realistically sign up would buy, scaled by each country's spending per head against the median. Implied share is bottom-up divided by top-down.</p>
+  <div style="overflow-x:auto"><table id="sizeTbl"><thead><tr><th>Country</th><th class="n">Population<br><span class="tag ev">Evidence 2023</span></th><th class="n">Health spend per head<br><span class="tag ev">Evidence 2023</span></th><th class="n">Total health spend</th><th class="n">Top-down addressable</th><th class="n">Bottom-up year 3</th><th class="n">Implied share</th><th>Check</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </div>
+</section>
+
+<section id="countries" class="hide">
+ <div class="card">
+  <h2>Country assessment</h2>
+  <p class="lead">Each criterion is scaled from 0 to 5 across the seven countries. Weights are adjustable. Regulatory ease and route to market are left neutral at 3 until they are validated with local partners, so they cannot tip the ranking on a guess.</p>
+  <div class="ctrl" id="weights"></div>
+  <div style="overflow-x:auto"><table id="cTbl"><thead><tr><th>Rank</th><th>Country</th><th class="n">Market size</th><th class="n">Ability to pay</th><th class="n">Private purchasing</th><th class="n">Donor channel</th><th class="n">Regulatory ease</th><th class="n">Route to market</th><th class="n">Score</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" style="margin-top:10px">Market size, ability to pay, private purchasing and donor channel come from the evidence: top-down addressable market, health spending per head, out-of-pocket share and external (donor) share of health spending. The last two are assumptions held at neutral.</p>
+ </div>
+</section>
+
+<section id="memo" class="hide">
+ <div class="card memo" id="memoBox"></div>
+</section>
+
+<section id="exec" class="hide">
+ <div class="card">
+  <h2>Launch plan</h2>
+  <p class="lead">The recommended launch turned into workstreams with owners, milestones, dependencies and decision points. A workstream is at risk when something it depends on is overdue.</p>
+  <div id="plan"></div>
+ </div>
+ <div class="card">
+  <h2>Strategy scorecard</h2>
+  <p class="lead">Company performance against target this quarter. Green at 95% of target or better, amber from 85%, red below.</p>
+  <div id="score"></div>
+ </div>
+</section>
+
+<section id="ops" class="hide">
+ <div class="grid2">
+  <div class="card"><h2>Decision log</h2><p class="lead">What was decided, by whom and when.</p><div id="decLog"></div></div>
+  <div class="card"><h2>Action tracker</h2><p class="lead">As of 2 December 2026. Overdue items surface first.</p><div id="actions"></div></div>
+ </div>
+ <div class="card">
+  <h2>Grants tracker</h2>
+  <p class="lead">Deliverables, milestones and budget against plan, with the next funder update drafted from the data.</p>
+  <div id="grants"></div>
+ </div>
+ <div class="card brief">
+  <h2>CEO briefing note</h2>
+  <p class="lead">One page for the CEO before an external meeting, built from the same data.</p>
+  <div id="brief"></div>
+ </div>
+</section>
+
+<section id="sources" class="hide">
+ <div class="card">
+  <h2>Sources and method</h2>
+  <p class="lead">All evidence is World Bank World Development Indicators, 2023 values, retrieved in December 2026.</p>
+  <table><thead><tr><th>Indicator</th><th>Code</th><th>Used for</th></tr></thead><tbody>
+   <tr><td>Population, total</td><td><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">SP.POP.TOTL</a></td><td>Top-down sizing</td></tr>
+   <tr><td>Current health expenditure per capita (current US$)</td><td><a href="https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD">SH.XPD.CHEX.PC.CD</a></td><td>Top-down sizing, bottom-up scaling, ability to pay</td></tr>
+   <tr><td>Out-of-pocket expenditure (% of current health expenditure)</td><td><a href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">SH.XPD.OOPC.CH.ZS</a></td><td>Private purchasing</td></tr>
+   <tr><td>External health expenditure (% of current health expenditure)</td><td><a href="https://data.worldbank.org/indicator/SH.XPD.EHEX.CH.ZS">SH.XPD.EHEX.CH.ZS</a></td><td>Donor channel</td></tr>
+  </tbody></table>
+  <h3>What is an assumption</h3>
+  <p class="small">The medicines share of health spending, the share bought by facilities we could serve, facilities signed up, orders per facility and the market share threshold are planning assumptions, not data. Regulatory ease and route to market are neutral placeholders until validated. The company, grants, decisions and actions are fictional.</p>
+ </div>
+</section>
+</main>
+<footer>Demo. Meridian Health Access does not exist; country data is real (World Bank, 2023). Built by Ferdinando Zanardi · <a href="https://github.com/ferdinandozcc/ceo-office-toolkit">code on GitHub</a></footer>
+
+<script>
+// Evidence: World Bank WDI, 2023 values.
+const C=[
+ {c:"Kenya",pop:55339003,che:84.958992,oop:24.24565315,ext:20.13706398},
+ {c:"Nigeria",pop:227882945,che:66.82009125,oop:71.90481567,ext:11.27843571},
+ {c:"Ghana",pop:33787914,che:70.25730896,oop:26.67723274,ext:8.53308582},
+ {c:"Uganda",pop:48656601,che:45.21318436,oop:32.17179489,ext:44.06991577},
+ {c:"Tanzania",pop:66617606,che:36.25619888,oop:27.93128014,ext:39.36234665},
+ {c:"Zambia",pop:20723965,che:79.55635071,oop:10.28683281,ext:47.90814972},
+ {c:"Rwanda",pop:13954471,che:52.65630722,oop:4.0999999,ext:37}
+];
+const SCEN={cons:{med:20,addr:20,fac:300,ord:20000},base:{med:25,addr:30,fac:500,ord:30000},opt:{med:30,addr:40,fac:800,ord:40000}};
+let A={...SCEN.base,cap:10};
+let W={size:30,pay:20,priv:20,donor:10,reg:10,route:10};
+const WN={size:"Market size",pay:"Ability to pay",priv:"Private purchasing",donor:"Donor channel",reg:"Regulatory ease",route:"Route to market"};
+const $=s=>document.querySelector(s);
+const usd=n=>n>=1e9?"$"+(n/1e9).toFixed(2)+"bn":"$"+(n/1e6).toFixed(1)+"m";
+const median=a=>{const s=[...a].sort((x,y)=>x-y);const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const MED_CHE=median(C.map(x=>x.che));
+
+function sizing(){
+ return C.map(x=>{
+  const total=x.pop*x.che;
+  const td=total*A.med/100*A.addr/100;
+  const bu=A.fac*A.ord*(x.che/MED_CHE);
+  return {...x,total,td,bu,share:bu/td*100};
+ });
+}
+function scale(vals){const mn=Math.min(...vals),mx=Math.max(...vals);return vals.map(v=>mx===mn?2.5:(v-mn)/(mx-mn)*5)}
+function assess(w=W){
+ const s=sizing();
+ const size=scale(s.map(x=>Math.log10(x.td))),pay=scale(s.map(x=>x.che)),priv=scale(s.map(x=>x.oop)),donor=scale(s.map(x=>x.ext));
+ const tw=Object.values(w).reduce((a,b)=>a+b,0)||1;
+ return s.map((x,i)=>{const sc={size:size[i],pay:pay[i],priv:priv[i],donor:donor[i],reg:3,route:3};
+  const total=Object.keys(w).reduce((a,k)=>a+sc[k]*w[k],0)/tw;return {...x,sc,score:total};}).sort((a,b)=>b.score-a.score);
+}
+
+const AG=[
+ {q:"Which two countries should we launch demand aggregation in first?",v:5,u:5,e:3,ev:"Market size, ability to pay, purchasing channels",st:"Answered in this toolkit"},
+ {q:"What price reduction does pooled ordering unlock against current facility prices?",v:5,u:4,e:3,ev:"Price samples from facilities, supplier quotes",st:"In progress"},
+ {q:"How easy is product registration and import in the top three countries?",v:4,u:4,e:2,ev:"Regulator timelines, local partner interviews",st:"Next"},
+ {q:"Which manufacturers would commit supply at aggregated volumes?",v:5,u:3,e:4,ev:"Manufacturer interviews, minimum order quantities",st:"Next"},
+ {q:"Which grants and donors fund medicine access in our first countries?",v:4,u:3,e:2,ev:"Funder portfolios, open calls",st:"Next"},
+ {q:"How do public tenders and private purchasing interact in each market?",v:3,u:3,e:3,ev:"Tender calendars, ministry procurement rules",st:"Backlog"},
+ {q:"Where can AI cut the cost of processing an order?",v:3,u:2,e:2,ev:"Order processing time and error rates",st:"Backlog"},
+ {q:"Should we partner with or compete against local distributors?",v:4,u:2,e:4,ev:"Distributor margins, coverage maps",st:"Backlog"}
+];
+function renderAgenda(){
+ const rows=AG.map(a=>({...a,p:a.v*a.u/a.e})).sort((a,b)=>b.p-a.p);
+ const cls={"Answered in this toolkit":"p-green","In progress":"p-blue","Next":"p-amber","Backlog":"p-grey"};
+ $("#agendaTbl tbody").innerHTML=rows.map((a,i)=>`<tr><td>${i+1}</td><td><b>${a.q}</b></td><td class="n">${a.v}</td><td class="n">${a.u}</td><td class="n">${a.e}</td><td class="n"><b>${a.p.toFixed(1)}</b></td><td class="small">${a.ev}</td><td><span class="pill ${cls[a.st]}">${a.st}</span></td></tr>`).join("");
+}
+function renderSizing(){
+ $("#vMed").textContent=A.med+"%";$("#vAddr").textContent=A.addr+"%";$("#vFac").textContent=A.fac;$("#vOrd").textContent="$"+A.ord.toLocaleString("en-GB");$("#vCap").textContent=A.cap+"%";
+ $("#aMed").value=A.med;$("#aAddr").value=A.addr;$("#aFac").value=A.fac;$("#aOrd").value=A.ord;$("#aCap").value=A.cap;
+ const s=sizing().sort((a,b)=>b.td-a.td);
+ $("#sizeTbl tbody").innerHTML=s.map(x=>{const ok=x.share<=A.cap;return `<tr><td><b>${x.c}</b></td><td class="n">${(x.pop/1e6).toFixed(1)}m</td><td class="n">$${x.che.toFixed(2)}</td><td class="n">${usd(x.total)}</td><td class="n">${usd(x.td)}</td><td class="n">${usd(x.bu)}</td><td class="n"><b>${x.share.toFixed(1)}%</b></td><td>${ok?'<span class="pill p-green">Plausible</span>':'<span class="pill p-red">Plan too big</span>'}</td></tr>`}).join("");
+ const tt=s.reduce((a,x)=>a+x.td,0),bb=s.reduce((a,x)=>a+x.bu,0);
+ $("#sizeTbl tfoot").innerHTML=`<tr><td><b>Seven countries</b></td><td></td><td></td><td class="n">${usd(s.reduce((a,x)=>a+x.total,0))}</td><td class="n"><b>${usd(tt)}</b></td><td class="n"><b>${usd(bb)}</b></td><td class="n"><b>${(bb/tt*100).toFixed(1)}%</b></td><td></td></tr>`;
+}
+function renderWeights(){
+ $("#weights").innerHTML=Object.keys(W).map(k=>`<div><label>${WN[k]} <span class="tag ${k==="reg"||k==="route"?"as":"ev"}">${k==="reg"||k==="route"?"Assumption":"Evidence"}</span> <b id="w_${k}">${W[k]}</b></label><input type="range" min="0" max="40" value="${W[k]}" data-k="${k}"></div>`).join("");
+ document.querySelectorAll("#weights input").forEach(el=>el.addEventListener("input",e=>{W[e.target.dataset.k]=+e.target.value;$("#w_"+e.target.dataset.k).textContent=e.target.value;renderCountries();renderMemo();}));
+}
+function renderCountries(){
+ const r=assess();
+ $("#cTbl tbody").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.c}</b></td>${["size","pay","priv","donor","reg","route"].map(k=>`<td class="n">${x.sc[k].toFixed(1)}</td>`).join("")}<td class="n"><b>${x.score.toFixed(2)}</b><div class="bar" style="margin-left:auto"><i style="width:${x.score/5*100}%"></i></div></td></tr>`).join("");
+}
+function sensitivity(){
+ const base=assess().slice(0,2).map(x=>x.c).join(" and ");
+ const out=[];
+ Object.keys(W).forEach(k=>{if(k==="reg"||k==="route")return;const w={...W,[k]:0};const t=assess(w).slice(0,2).map(x=>x.c).join(" and ");if(t!==base)out.push(`Without <b>${WN[k].toLowerCase()}</b> the top two become ${t}.`)});
+ const scen=[];["cons","opt"].forEach(s=>{const keep={...A};Object.assign(A,SCEN[s]);const t=assess().slice(0,2).map(x=>x.c).join(" and ");scen.push([s,t]);Object.assign(A,keep)});
+ return {base,out,scen};
+}
+function renderMemo(){
+ const r=assess(),s=sizing();const top=r.slice(0,2),sens=sensitivity();
+ const tops=top.map(t=>s.find(x=>x.c===t.c));
+ const flagged=s.filter(x=>x.share>A.cap).map(x=>x.c);
+ const sameScen=sens.scen.every(([k,t])=>t===sens.base);
+ const scenTxt=sameScen?`The conservative and optimistic scenarios change the size of the prize, not the order, because those assumptions apply equally to every country.`:sens.scen.map(([k,t])=>`The ${k==="cons"?"conservative":"optimistic"} scenario gives ${t}.`).join(" ");
+ $("#memoBox").innerHTML=`<div class="small">Decision paper · generated from the model · for the leadership team</div>
+ <h2 style="margin-top:6px">Where we launch demand aggregation first</h2>
+ <h3>Recommendation</h3>
+ <p>Launch in <b>${top[0].c}</b> and <b>${top[1].c}</b>. Together they hold ${usd(tops[0].td+tops[1].td)} of top-down addressable medicines spend in the base case, out of ${usd(s.reduce((a,x)=>a+x.td,0))} across the seven countries assessed.</p>
+ <h3>Why</h3>
+ <ul>${top.map((t,i)=>`<li><b>${t.c}</b>, score ${t.score.toFixed(2)}. Health spending of $${tops[i].che.toFixed(2)} per head, ${tops[i].oop.toFixed(1)}% paid out of pocket and ${tops[i].ext.toFixed(1)}% funded externally (World Bank, 2023).</li>`).join("")}</ul>
+ <h3>Evidence and assumptions</h3>
+ <ul><li><span class="pill ev">Evidence</span> Population, health spending per head, out-of-pocket and external shares, World Bank 2023.</li>
+ <li><span class="pill as">Assumption</span> Medicines are ${A.med}% of health spending and ${A.addr}% of that is bought by facilities we can serve; ${A.fac} facilities signed up by year 3 at $${A.ord.toLocaleString("en-GB")} a year at median spending.</li>
+ <li><span class="pill as">Not yet validated</span> Regulatory ease and route to market, held neutral in the ranking.</li></ul>
+ <h3>What would change this decision</h3>
+ <ul>${sens.out.length?sens.out.map(o=>`<li>${o}</li>`).join(""):"<li>No single evidence criterion changes the top two when its weight is set to zero.</li>"}
+ <li>${scenTxt}</li>
+ <li>A slow registration process in either country, which is why it is question 2 on the research agenda.</li></ul>
+ <h3>Risks</h3>
+ <ul>${flagged.length?`<li>The year 3 plan needs more than ${A.cap}% of the market in ${flagged.length>1?flagged.slice(0,-1).join(", ")+" and "+flagged.slice(-1):flagged[0]}; either the market is smaller than it looks or the plan is too ambitious there.</li>`:`<li>No country needs more than ${A.cap}% of its market to hit the year 3 plan.</li>`}
+ <li>High out-of-pocket spending means patients feel every price change; pooled savings must reach the facility price, not stop at the distributor.</li></ul>
+ <h3>Decisions requested</h3>
+ <ol><li>Approve ${top[0].c} and ${top[1].c} as launch countries, subject to the registration check.</li><li>Fund four weeks of in-country validation of regulation and route to market.</li><li>Confirm the price samples needed to answer research question 3.</li></ol>`;
+}
+const DEC=[
+ {d:"2026-11-18",t:"Seven countries in scope for the launch decision",by:"Leadership team"},
+ {d:"2026-11-25",t:"Regulatory ease held neutral until validated in country",by:"CEO and Head of Strategy"},
+ {d:"2026-11-28",t:"Grant B reporting moved to the new template",by:"CEO office"}
+];
+const ACT=[
+ {t:"Collect facility price samples in two countries",o:"Commercial",due:"2026-11-28",done:false},
+ {t:"Draft the Grant A quarterly report",o:"CEO office",due:"2026-12-05",done:false},
+ {t:"Shortlist three local regulatory advisors",o:"Operations",due:"2026-11-30",done:false},
+ {t:"Board pre-read on the launch decision",o:"CEO office",due:"2026-12-10",done:false},
+ {t:"Manufacturer interview guide",o:"Partnerships",due:"2026-11-20",done:true}
+];
+const NOW=new Date("2026-12-02");
+function renderOps(){
+ $("#decLog").innerHTML=`<table><thead><tr><th>Date</th><th>Decision</th><th>By</th></tr></thead><tbody>${DEC.map(d=>`<tr><td class="small">${d.d}</td><td>${d.t}</td><td class="small">${d.by}</td></tr>`).join("")}</tbody></table>`;
+ const st=a=>a.done?["Done","p-green",2]:new Date(a.due)<NOW?["Overdue","p-red",0]:["Open","p-blue",1];
+ $("#actions").innerHTML=`<table><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${[...ACT].sort((a,b)=>st(a)[2]-st(b)[2]).map(a=>{const s=st(a);return `<tr><td>${a.t}</td><td class="small">${a.o}</td><td class="small">${a.due}</td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}).join("")}</tbody></table>`;
+ const G=[
+  {n:"Grant A · supply chain visibility",f:"Fictional health foundation",budget:400000,spent:170000,elapsed:0.5,ms:[["Baseline study",true],["Pilot in two countries",true],["Interim report",false],["Scale-up plan",false]],next:"2026-12-15"},
+  {n:"Grant B · pooled procurement pilot",f:"Fictional development agency",budget:250000,spent:160000,elapsed:0.5,ms:[["Supplier onboarding",true],["First pooled order",false],["Price impact study",false]],next:"2027-01-10"}
+ ];
+ $("#grants").innerHTML=`<div class="grid2">${G.map(g=>{const burn=g.spent/g.budget,plan=g.elapsed,done=g.ms.filter(m=>m[1]).length;const var_=burn-plan;const flag=Math.abs(var_)<=0.1?["On plan","p-green"]:var_>0?["Spending ahead of plan","p-amber"]:["Underspending","p-amber"];
+  return `<div class="card" style="margin:0"><h3 style="margin-top:0">${g.n}</h3><div class="small">${g.f} · next report due ${g.next}</div>
+  <table style="margin:8px 0"><tr><td>Budget</td><td class="n">$${g.budget.toLocaleString("en-GB")}</td></tr><tr><td>Spent</td><td class="n">$${g.spent.toLocaleString("en-GB")} (${(burn*100).toFixed(0)}%)</td></tr><tr><td>Time elapsed</td><td class="n">${(plan*100).toFixed(0)}%</td></tr><tr><td>Milestones</td><td class="n">${done} of ${g.ms.length}</td></tr><tr><td>Status</td><td class="n"><span class="pill ${flag[1]}">${flag[0]}</span></td></tr></table>
+  <div class="small"><b>Draft funder update.</b> ${done} of ${g.ms.length} milestones delivered (${g.ms.filter(m=>m[1]).map(m=>m[0].toLowerCase()).join(", ")}). Spend is ${(burn*100).toFixed(0)}% of budget at ${(plan*100).toFixed(0)}% of the grant period${Math.abs(var_)<=0.1?", in line with plan":var_>0?", ahead of plan; we will explain the drivers and the forecast to completion":", behind plan"}. Next milestone, ${g.ms.find(m=>!m[1])[0].toLowerCase()}.</div></div>`}).join("")}</div>`;
+}
+function init(){
+ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));$("#"+b.dataset.t).classList.remove("hide")}));
+ const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};
+ document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
+ [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
+ renderAgenda();renderWeights();refresh();renderOps();go();window.addEventListener("hashchange",go);
+}
+function renderAnswer(){
+ const r=assess();
+ $("#answer").innerHTML=`<div><b>Answer to the question of the quarter:</b> launch in <b>${r[0].c}</b> and <b>${r[1].c}</b>, subject to a registration check. Every tab below shows one step, from the question to the follow-through.</div><a id="goMemo">Read the decision paper →</a>`;
+ $("#goMemo").onclick=()=>document.querySelector('#nav button[data-t="memo"]').click();
+}
+function renderBrief(){
+ const r=assess(),s=sizing();const flagged=s.filter(x=>x.share>A.cap).map(x=>x.c);
+ $("#brief").innerHTML=`<p><b>Call with the Grant B funder</b> (fictional development agency) · 30 minutes · before the January report</p>
+ <p><b>Purpose.</b> Explain why spend is ahead of plan before the report does, and keep the funder close to the launch decision.</p>
+ <p><b>What they will ask.</b> Why 64% of the budget is spent at the halfway point, and when the first pooled order happens.</p>
+ <p><b>Three talking points</b></p>
+ <ul><li>Supplier onboarding is done, and it was the most expensive milestone, so spend came first; the forecast to completion is in the January report.</li>
+ <li>We recommend launching in ${r[0].c} and ${r[1].c}; the first pooled order follows the registration check.</li>
+ <li>${flagged.length?`${flagged.join(" and ")} stay out of the first wave because our plan would need too large a share of the market there.`:`Every country we assessed could support the year 3 plan; the first wave is about focus, not feasibility.`}</li></ul>
+ <p><b>Our ask.</b> Agree the revised forecast now, so the January report brings no surprises.</p>`;
+}
+function renderExec(){
+ const r=assess();const c1=r[0].c,c2=r[1].c;
+ const late=a=>!a.done&&new Date(a.due)<NOW;
+ const act=t=>ACT.find(a=>a.t===t);
+ const P=[
+  {w:"Registration and import",o:"Operations",m:`Registration route confirmed in ${c1} and ${c2}`,due:"2027-01-31",dep:act("Shortlist three local regulatory advisors"),dp:`Go or no-go on ${c2} if registration takes more than nine months`},
+  {w:"Pricing and savings",o:"Commercial",m:"Price baseline from 40 facilities",due:"2027-01-15",dep:act("Collect facility price samples in two countries"),dp:"Set the savings promise to facilities"},
+  {w:"Supply",o:"Partnerships",m:"Three manufacturers commit at aggregated volumes",due:"2027-02-28",dep:act("Manufacturer interview guide"),dp:"Choose the first product basket"},
+  {w:"Funding",o:"CEO office",m:"Grant B forecast agreed and one new application submitted",due:"2027-01-10",dep:act("Draft the Grant A quarterly report"),dp:"Which funder to approach first"},
+  {w:"Facility sign-up",o:"Commercial",m:`First 50 facilities ordering in ${c1}`,due:"2027-03-31",dep:null,after:["Registration and import","Pricing and savings"],dp:`Start ${c2} or wait for ${c1} results`}
+ ];
+ P.forEach(p=>{p.risk=p.dep?late(p.dep):false});
+ P.forEach(p=>{if(p.after)p.risk=p.after.some(n=>P.find(x=>x.w===n).risk)});
+ const atRisk=P.filter(p=>p.risk);
+ $("#plan").innerHTML=`<table><thead><tr><th>Workstream</th><th>Owner</th><th>Milestone</th><th>Due</th><th>Depends on</th><th>Decision point</th><th>Status</th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${p.w}</b></td><td class="small">${p.o}</td><td>${p.m}</td><td class="small" style="white-space:nowrap">${p.due}</td><td class="small">${p.dep?p.dep.t+(late(p.dep)?' <span class="pill p-red">Overdue</span>':p.dep.done?' <span class="pill p-green">Done</span>':' <span class="pill p-blue">Open</span>'):"The registration and pricing workstreams"}</td><td class="small">${p.dp}</td><td>${p.risk?'<span class="pill p-amber">At risk</span>':'<span class="pill p-green">On track</span>'}</td></tr>`).join("")}</tbody></table>
+ <p class="small" style="margin:10px 0 0"><b>For the next leadership meeting.</b> ${atRisk.length} of ${P.length} workstreams are at risk, all because of two overdue actions: ${ACT.filter(late).map(a=>a.t.toLowerCase()).join(" and ")}. Clearing both this week puts facility sign-up in ${c1} back on track for March.</p>`;
+ const S=[
+  {k:"Facilities ordering every month",v:180,t:200,f:x=>x},
+  {k:"Pooled order value this quarter",v:2.1,t:2.5,f:x=>"$"+x.toFixed(1)+"m"},
+  {k:"Average saving against facility price",v:18,t:15,f:x=>x+"%"},
+  {k:"Orders delivered on time",v:88,t:95,f:x=>x+"%"},
+  {k:"Products from authorised manufacturers",v:100,t:100,f:x=>x+"%"},
+  {k:"Cash runway",v:16,t:18,f:x=>x+" months"}
+ ];
+ const rag=s=>{const q=s.v/s.t;return q>=0.95?["On target","p-green"]:q>=0.85?["Watch","p-amber"]:["Off target","p-red"]};
+ $("#score").innerHTML=`<table><thead><tr><th>Measure</th><th class="n">Actual</th><th class="n">Target</th><th class="n">Against target</th><th>Status</th></tr></thead><tbody>${S.map(s=>{const g=rag(s);return `<tr><td>${s.k}</td><td class="n">${s.f(s.v)}</td><td class="n">${s.f(s.t)}</td><td class="n">${Math.round(s.v/s.t*100)}%</td><td><span class="pill ${g[1]}">${g[0]}</span></td></tr>`}).join("")}</tbody></table>
+ <p class="small" style="margin:10px 0 0">Fictional figures. ${S.filter(s=>rag(s)[0]!=="On target").length} of ${S.length} measures need attention; ${S.filter(s=>rag(s)[0]==="Off target").map(s=>s.k.toLowerCase()).join(" and ")||"none"} ${S.filter(s=>rag(s)[0]==="Off target").length===1?"is":"are"} off target.</p>`;
+}
+function refresh(){renderExec();renderSizing();renderCountries();renderMemo();renderAnswer();renderBrief();}
+init();
+</script>
+</body>
+</html>
