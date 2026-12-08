@@ -1,31 +1,44 @@
-![CEO Office toolkit](docs/hero-en.png)
+![CEO Office toolkit: what the CEO office does, and the week at a glance](docs/hero-en.png)
 
 # CEO Office toolkit
 
-**Live demo:** https://ferdinandozcc.github.io/ceo-office-toolkit/
+How a Chief of Staff runs a CEO's agenda, shown working on a fictional health company.
 
-How a CEO office turns a strategic question into a decision the leadership team can take, and then keeps the follow-through on track.
+**[Live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/)** · no install, works on a phone
 
-The case is fictional. Meridian Health Access is a health access company deciding where to launch demand aggregation for medicines first. The country data is real (World Bank, 2023).
+## What this CEO office does
 
-**The answer the toolkit reaches:** launch in Nigeria and Kenya, subject to a registration check. Zambia and Rwanda are flagged because the year 3 plan would need too large a share of their market.
+The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and closes every loop after the meeting ends. Each row is part of that job, with a working example.
 
-**If you have five minutes:** open [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm) for how decisions become commitments with an owner and a date, then [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) and change a number in the monthly update to see the check block it.
+| Part of the job | What it means in practice | Open it |
+|---|---|---|
+| Run the company rhythm | Weekly priorities, a monthly review and quarterly objectives. Every decision and commitment is tracked with an owner and a date, and the register flags anything that has neither. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm) |
+| Multiply the CEO's time | A one-page brief before each meeting that matters, follow-ups after it, and a check on every request for the CEO's time against the quarter's objectives. | [Meeting prep](https://ferdinandozcc.github.io/ceo-office-toolkit/#prep) |
+| Fundraising and investors | The pipeline and its next steps, the metrics every update is built from, data room readiness, due diligence requests, the board pack and grants. | [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
+| Strategic projects | A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. The hiring plan is tied to objectives. | [Research agenda to Execution](https://ferdinandozcc.github.io/ceo-office-toolkit/#agenda) |
+| Communication | A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm), [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 
-## What is inside
+## If you have five minutes
+
+1. Open the [Overview](https://ferdinandozcc.github.io/ceo-office-toolkit/) for the week at a glance.
+2. Open [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors), change a number in the monthly update and press *Check before sending*. The update is blocked because the number is not in the metrics.
+3. Open [Decision paper](https://ferdinandozcc.github.io/ceo-office-toolkit/#memo) to see a recommendation built from the model, with the evidence, the sensitivity checks and the decisions requested.
+
+## The data
+
+Meridian Health Access does not exist. It aggregates medicine orders from health facilities in Africa to lower prices. Every company figure is invented. The country data in the market sizing is real (World Bank, 2023). All tabs read the same data, so they never disagree with each other.
+
+## The strategic project, in five tabs
+
+The question of the quarter is where to launch first. The answer the toolkit reaches is Nigeria and Kenya, subject to a registration check. Zambia and Rwanda are flagged because the year 3 plan would need too large a share of their market.
 
 | Tab | What it shows |
 |---|---|
-| Research agenda | One prioritised list of strategic questions. Priority is value times urgency divided by effort. |
-| Market sizing | Top-down and bottom-up sizing built independently, then compared. Every figure is tagged as evidence or assumption. Three scenarios and live sliders. |
-| Country assessment | Seven countries scored on market size, ability to pay, out-of-pocket share and external funding, with adjustable weights. Factors not yet validated are held neutral. |
-| Decision paper | A one-page memo generated from the model, with the recommendation, evidence, sensitivity checks, risks and the decisions requested. |
-| Execution | The recommended launch turned into workstreams with owners, milestones, dependencies and decision points, and a strategy scorecard against target. |
-| Company rhythm | The leadership cadence (weekly priorities, monthly review, quarterly objectives, board), this week's priorities, Q1 objectives with progress, and a commitments register that flags anything without an owner or a date. |
-| Investors | Series A pipeline with stale conversations flagged, the company metrics every update is built from, data room readiness by section, and a monthly investor update that is blocked if it quotes a number not in the metrics. |
-| Meeting prep | One-page briefs for a hospital group, an investor and a partner meeting, with follow-ups that feed the commitments register, and a check of incoming requests against the quarter's objectives. |
-| CEO office operations | Decision log, an action tracker that surfaces overdue items first, a grants tracker that drafts the next funder update from the data, and a one-page CEO briefing note for a funder call. |
-| Sources | The four World Bank indicators used, with links. |
+| 1 Research agenda | One prioritised list of strategic questions. Priority is value times urgency divided by effort. |
+| 2 Market sizing | Top-down and bottom-up sizing built independently, then compared. Every figure is tagged as evidence or assumption. |
+| 3 Country assessment | Seven countries scored on adjustable weights. Factors not yet validated are held neutral. |
+| 4 Decision paper | A one-page memo generated from the model, with the recommendation, evidence, sensitivity checks, risks and the decisions requested. |
+| 5 Execution | Workstreams with owners, milestones, dependencies and decision points, and a strategy scorecard against target. |
 
 ## Method
 
@@ -35,7 +48,7 @@ The case is fictional. Meridian Health Access is a health access company decidin
 - **Country score** = weighted average of factors scaled from 0 to 5. Regulatory ease and route to market stay at a neutral 3 until validated in country.
 - **Sensitivity** = the memo removes each evidence factor in turn and reports whether the top two countries change.
 
-## Data
+## Data sources
 
 World Bank World Development Indicators, 2023:
 `SP.POP.TOTL`, `SH.XPD.CHEX.PC.CD`, `SH.XPD.OOPC.CH.ZS`, `SH.XPD.EHEX.CH.ZS`.
