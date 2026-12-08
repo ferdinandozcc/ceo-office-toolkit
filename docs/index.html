@@ -72,6 +72,9 @@ footer a,.small a{color:var(--blue)}
   <button data-t="countries">Country assessment</button>
   <button data-t="memo">Decision paper</button>
   <button data-t="exec">Execution</button>
+  <button data-t="rhythm">Company rhythm</button>
+  <button data-t="investors">Investors</button>
+  <button data-t="prep">Meeting prep</button>
   <button data-t="ops">CEO office operations</button>
   <button data-t="sources">Sources</button>
  </nav>
@@ -136,6 +139,37 @@ footer a,.small a{color:var(--blue)}
  </div>
 </section>
 
+
+<section id="rhythm" class="hide">
+ <div class="note">One cadence for the whole company. Weekly priorities set the focus, the monthly review checks the numbers, and quarterly objectives set the direction. Every decision becomes a commitment with an owner and a date, and the register flags anything that has neither.</div>
+ <div class="card"><h2>Leadership cadence</h2><p class="lead">What each forum is for, who attends and what it must produce.</p><div id="cadence"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>This week's priorities</h2><p class="lead">Five at most, each linked to a quarterly objective.</p><div id="prio"></div></div>
+  <div class="card"><h2>Quarterly objectives, Q1 2027</h2><p class="lead">Progress on each key result, as of 2 December 2026.</p><div id="okr"></div></div>
+ </div>
+ <div class="card"><h2>Commitments register</h2><p class="lead">Every decision and promise, tracked to completion. The rule: nothing stays open without an owner and a date.</p><div id="commit"></div></div>
+</section>
+
+<section id="investors" class="hide">
+ <div class="note">The investor side of the CEO's week in one place: who we are talking to and what happens next, the metrics every update is built from, the monthly update itself, and the data room a due diligence will open.</div>
+ <div class="card"><h2>Investor pipeline</h2><p class="lead">Series A conversations. A conversation is stale when the last contact is more than 21 days old.</p><div id="pipe"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>Company metrics</h2><p class="lead">The single source for investor updates, board packs and the data room.</p><div id="metrics"></div></div>
+  <div class="card"><h2>Data room readiness</h2><p class="lead">What a due diligence will ask for, and what is ready today.</p><div id="room"></div></div>
+ </div>
+ <div class="card memo"><h2>Monthly investor update, November 2026</h2>
+  <p class="lead">Drafted from the metrics. Edit it, then run the check: a number that is not in the metrics blocks the update before it goes out.</p>
+  <textarea id="upd" style="width:100%;min-height:260px;font:inherit;font-size:13.5px;padding:10px;border:1px solid var(--line);border-radius:8px"></textarea>
+  <div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button id="chk" style="font:inherit;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Check before sending</button><span id="chkRes" class="small"></span></div>
+ </div>
+</section>
+
+<section id="prep" class="hide">
+ <div class="note">The meetings that matter get a one-page brief: why we are there, what they will ask, what we need to leave with, and the follow-ups that go into the commitments register. Requests for the CEO's time are checked against the quarter's objectives before they reach the calendar.</div>
+ <div class="seg" id="mtgSeg"></div>
+ <div class="card brief" id="mtg"></div>
+ <div class="card"><h2>Protecting the agenda</h2><p class="lead">Incoming requests for the CEO's time this week. A request gets CEO time only when it serves a Q1 objective and needs the CEO to decide or to be in the room.</p><div id="guard"></div></div>
+</section>
 <section id="ops" class="hide">
  <div class="grid2">
   <div class="card"><h2>Decision log</h2><p class="lead">What was decided, by whom and when.</p><div id="decLog"></div></div>
@@ -297,12 +331,150 @@ function renderOps(){
   <table style="margin:8px 0"><tr><td>Budget</td><td class="n">$${g.budget.toLocaleString("en-GB")}</td></tr><tr><td>Spent</td><td class="n">$${g.spent.toLocaleString("en-GB")} (${(burn*100).toFixed(0)}%)</td></tr><tr><td>Time elapsed</td><td class="n">${(plan*100).toFixed(0)}%</td></tr><tr><td>Milestones</td><td class="n">${done} of ${g.ms.length}</td></tr><tr><td>Status</td><td class="n"><span class="pill ${flag[1]}">${flag[0]}</span></td></tr></table>
   <div class="small"><b>Draft funder update.</b> ${done} of ${g.ms.length} milestones delivered (${g.ms.filter(m=>m[1]).map(m=>m[0].toLowerCase()).join(", ")}). Spend is ${(burn*100).toFixed(0)}% of budget at ${(plan*100).toFixed(0)}% of the grant period${Math.abs(var_)<=0.1?", in line with plan":var_>0?", ahead of plan; we will explain the drivers and the forecast to completion":", behind plan"}. Next milestone, ${g.ms.find(m=>!m[1])[0].toLowerCase()}.</div></div>`}).join("")}</div>`;
 }
+
+// ---------------- Company rhythm ----------------
+const CAD=[
+ {f:"Weekly priorities",w:"Monday, 30 min",who:"CEO, leadership team",out:"Top five priorities with owners; blockers to clear this week"},
+ {f:"Monthly business review",w:"First Tuesday, 90 min",who:"CEO, leadership team, finance",out:"Metrics against plan, decisions on what is off track, the investor update"},
+ {f:"Quarterly objectives",w:"Two weeks before the quarter",who:"CEO, leadership team",out:"Objectives and key results, budget and hiring plan for the quarter"},
+ {f:"Board meeting",w:"Quarterly",who:"Board, CEO, CEO office",out:"Board pack sent five days before; decisions and actions minuted"}
+];
+const OKR=[
+ {o:"O1 Launch in Nigeria and Kenya",kr:[["Registration check done in both countries",1,2],["Facilities signed",18,40],["First pooled order placed",0,1]]},
+ {o:"O2 Close the Series A",kr:[["First meetings held",9,12],["Partner meetings",2,3],["Term sheet signed",0,1]]},
+ {o:"O3 Run the company on one rhythm",kr:[["Decisions with an owner and a date (%)",92,100],["Investor update sent by the 5th (months)",2,3]]}
+];
+const PRIO=[
+ {t:"Finish the Nigeria registration check with the local advisor",o:"Operations",obj:"O1",s:"On track"},
+ {t:"Partner meeting with Fund C: data room complete before Thursday",o:"CEO office",obj:"O2",s:"At risk"},
+ {t:"Sign 6 more facilities in Nairobi",o:"Commercial",obj:"O1",s:"On track"},
+ {t:"Hire the country lead for Kenya: final interviews",o:"CEO",obj:"O1",s:"On track"},
+ {t:"November investor update out by 5 December",o:"CEO office",obj:"O3",s:"On track"}
+];
+const COM=[
+ {t:"Send Fund C the cohort data they asked for",o:"CEO office",due:"2026-12-03",src:"Fund C first meeting",done:false},
+ {t:"Confirm the pricing floor for the first pooled order",o:"Commercial",due:"2026-11-29",src:"Monthly review, November",done:false},
+ {t:"Agree the Kenya country lead offer range",o:"CEO",due:"2026-12-06",src:"Weekly priorities",done:false},
+ {t:"Share the board pre-read on the launch decision",o:"CEO office",due:"2026-12-10",src:"Board calendar",done:false},
+ {t:"Follow up with the distribution partner on cold-chain capacity",o:"",due:"",src:"Partner meeting, 25 November",done:false},
+ {t:"Publish the hiring plan for Q1",o:"CEO office",due:"2026-11-27",src:"Quarterly objectives",done:true}
+];
+function pillFor(s){return s==="On track"||s==="Done"?"p-green":s==="At risk"?"p-amber":s==="Overdue"||s==="Not tracked"?"p-red":"p-blue"}
+function renderRhythm(){
+ $("#cadence").innerHTML=`<table><thead><tr><th>Forum</th><th>When</th><th>Who</th><th>Must produce</th></tr></thead><tbody>${CAD.map(c=>`<tr><td><b>${c.f}</b></td><td class="small">${c.w}</td><td class="small">${c.who}</td><td>${c.out}</td></tr>`).join("")}</tbody></table>`;
+ $("#prio").innerHTML=`<table><tbody>${PRIO.map((p,i)=>`<tr><td class="small">${i+1}</td><td>${p.t}<div class="small">${p.o} · ${p.obj}</div></td><td><span class="pill ${pillFor(p.s)}">${p.s}</span></td></tr>`).join("")}</tbody></table>`;
+ $("#okr").innerHTML=OKR.map(o=>`<h3>${o.o}</h3><table><tbody>${o.kr.map(([k,v,t])=>{const p=Math.min(100,Math.round(v/t*100));return `<tr><td>${k}</td><td class="n">${v} / ${t}</td><td style="width:100px"><div class="bar"><i style="width:${p}%"></i></div></td></tr>`}).join("")}</tbody></table>`).join("");
+ const st=c=>c.done?"Done":(!c.o||!c.due)?"Not tracked":new Date(c.due)<NOW?"Overdue":"Open";
+ const order={"Not tracked":0,"Overdue":1,"Open":2,"Done":3};
+ const rows=[...COM].sort((a,b)=>order[st(a)]-order[st(b)]);
+ const bad=COM.filter(c=>st(c)==="Not tracked").length,late=COM.filter(c=>st(c)==="Overdue").length;
+ $("#commit").innerHTML=`<p class="small"><b>${bad}</b> commitment without an owner or a date, <b>${late}</b> overdue. Both go first on Monday's agenda.</p><table><thead><tr><th>Commitment</th><th>From</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${c.t}</td><td class="small">${c.src}</td><td class="small">${c.o||"—"}</td><td class="small">${c.due||"—"}</td><td><span class="pill ${pillFor(st(c))}">${st(c)}</span></td></tr>`).join("")}</tbody></table>`;
+}
+
+// ---------------- Investors ----------------
+const PIPE=[
+ {f:"Fund A",type:"Healthcare VC",stage:"Partner meeting",last:"2026-11-26",next:"Partner meeting on 4 December",o:"CEO"},
+ {f:"Fund B",type:"Impact fund",stage:"First meeting",last:"2026-11-20",next:"Send the market sizing",o:"CEO office"},
+ {f:"Fund C",type:"Generalist VC",stage:"Due diligence",last:"2026-11-29",next:"Cohort data by 3 December",o:"CEO office"},
+ {f:"Fund D",type:"Development finance",stage:"Intro",last:"2026-10-30",next:"",o:"CEO"},
+ {f:"Fund E",type:"Healthcare VC",stage:"First meeting",last:"2026-11-05",next:"",o:"CEO"},
+ {f:"Angel syndicate",type:"Angels",stage:"Committed",last:"2026-11-18",next:"Side letter review",o:"CEO office"}
+];
+const STAGES=["Intro","First meeting","Partner meeting","Due diligence","Committed"];
+const MET=[
+ {m:"Sep 2026",fac:9,orders:142000,rev:11300,burn:96000,cash:1310000},
+ {m:"Oct 2026",fac:13,orders:198000,rev:15800,burn:101000,cash:1209000},
+ {m:"Nov 2026",fac:18,orders:263000,rev:21000,burn:104000,cash:1105000}
+];
+const ROOM=[
+ {s:"Corporate",items:[["Cap table and shareholder agreements",1],["Board minutes, last 12 months",1]]},
+ {s:"Financials",items:[["Monthly accounts and budget vs actual",1],["Financial model, 36 months",1],["Unit economics by country",0.5]]},
+ {s:"Customers and pipeline",items:[["Signed facilities and order history",1],["Cohort retention",0.5],["Pipeline by country",1]]},
+ {s:"Regulatory and quality",items:[["Product registrations by country",0.5],["Quality management certificates",1],["Data protection assessment",0]]},
+ {s:"Team",items:[["Organisation chart and hiring plan",1],["Key contracts and option plan",0.5]]}
+];
+const eur=n=>"€"+Math.round(n).toLocaleString("en-GB");
+function runway(m){return (m.cash/m.burn).toFixed(1)}
+function draftUpdate(){
+ const [a,b,c]=MET;const g=Math.round((c.orders/b.orders-1)*100);
+ return `November 2026 update
+
+Facilities ordering through us grew from ${b.fac} to ${c.fac}. Order volume was ${eur(c.orders)}, up ${g}% on October, and revenue was ${eur(c.rev)}.
+
+Burn was ${eur(c.burn)} and cash at month end was ${eur(c.cash)}, which is ${runway(c)} months of runway.
+
+Series A: one partner meeting held, Fund C is in due diligence, and the angel syndicate has committed.
+
+Where you can help: introductions to hospital groups in Nairobi.`;
+}
+function allowedNumbers(){
+ const [a,b,c]=MET;const out=new Set();
+ const add=x=>{String(x).replace(/[€,]/g,"").split(/\s+/).forEach(t=>t&&out.add(t))};
+ MET.forEach(m=>[m.fac,m.orders,m.rev,m.burn,m.cash].forEach(add));
+ add(Math.round((c.orders/b.orders-1)*100));MET.forEach(m=>add(runway(m)));add(2026);add(5);
+ return out;
+}
+function checkUpdate(){
+ const txt=$("#upd").value;const ok=allowedNumbers();
+ const found=(txt.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(n=>n.replace(/,/g,""));
+ const bad=[...new Set(found.filter(n=>!ok.has(n)))];
+ $("#chkRes").innerHTML=bad.length?`<span class="pill p-red">Blocked</span> Not in the metrics: ${bad.join(", ")}. Fix the number or add it to the metrics first.`:`<span class="pill p-green">Ready to send</span> Every number matches the metrics. The CEO reviews the wording and sends it.`;
+}
+function renderInvestors(){
+ const stale=p=>(NOW-new Date(p.last))/864e5>21;
+ const rows=[...PIPE].sort((a,b)=>STAGES.indexOf(b.stage)-STAGES.indexOf(a.stage));
+ $("#pipe").innerHTML=`<table><thead><tr><th>Investor</th><th>Stage</th><th>Last contact</th><th>Next step</th><th>Owner</th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${p.f}</b><div class="small">${p.type}</div></td><td><span class="pill p-blue">${p.stage}</span></td><td class="small">${p.last}${stale(p)?` <span class="pill p-amber">Stale</span>`:""}</td><td>${p.next||`<span class="pill p-red">No next step</span>`}</td><td class="small">${p.o}</td></tr>`).join("")}</tbody></table>`;
+ $("#metrics").innerHTML=`<table><thead><tr><th>Month</th><th class="n">Facilities</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Burn</th><th class="n">Runway</th></tr></thead><tbody>${MET.map(m=>`<tr><td>${m.m}</td><td class="n">${m.fac}</td><td class="n">${eur(m.orders)}</td><td class="n">${eur(m.rev)}</td><td class="n">${eur(m.burn)}</td><td class="n">${runway(m)} mo</td></tr>`).join("")}</tbody></table><p class="small">Runway is cash divided by monthly burn.</p>`;
+ const pct=x=>Math.round(x*100);
+ const tot=ROOM.flatMap(r=>r.items).reduce((a,i)=>a+i[1],0)/ROOM.flatMap(r=>r.items).length;
+ $("#room").innerHTML=`<p class="small"><b>${pct(tot)}% ready.</b> Gaps first, before Fund C asks.</p><table><tbody>${ROOM.map(r=>{const v=r.items.reduce((a,i)=>a+i[1],0)/r.items.length;return `<tr><td><b>${r.s}</b><div class="small">${r.items.filter(i=>i[1]<1).map(i=>i[0]+(i[1]?" (in progress)":" (missing)")).join(" · ")||"Complete"}</div></td><td class="n">${pct(v)}%</td><td style="width:100px"><div class="bar"><i style="width:${pct(v)}%"></i></div></td></tr>`}).join("")}</tbody></table>`;
+ $("#upd").value=draftUpdate();$("#chk").onclick=checkUpdate;checkUpdate();
+}
+
+// ---------------- Meeting prep ----------------
+const MTG=[
+ {k:"hosp",n:"Hospital group, procurement director",when:"Thursday 4 December · 45 min · CEO and commercial lead",
+  why:"Move from a pilot in two facilities to a framework agreement for the group's eleven facilities in Nairobi.",
+  ask:["What price difference they will see against their current distributor","How we guarantee supply when an order is delayed","Who in our team they call when something goes wrong"],
+  need:["Who signs the framework agreement, and their timeline","Their volume for the first quarter","Whether they will act as a reference for other groups"],
+  fu:[["Send the price comparison for their top 20 medicines","Commercial","2026-12-08"],["Draft the framework agreement","CEO office","2026-12-12"]]},
+ {k:"fund",n:"Fund A, partner meeting",when:"Thursday 4 December · 60 min · CEO",
+  why:"Get to a term sheet discussion. Fund A leads Series A rounds in healthcare and has seen the first meeting deck.",
+  ask:["Why facilities stay after the first order","What the year 3 plan needs in each country, and why it is realistic","How the launch decision was taken"],
+  need:["Their decision process and timeline","Which data they need for due diligence","Whether they lead or follow"],
+  fu:[["Send the cohort and pipeline data","CEO office","2026-12-05"],["Book the second partner meeting","CEO office","2026-12-09"]]},
+ {k:"partner",n:"Distribution partner, operations lead",when:"Friday 5 December · 30 min · operations lead, CEO joins for the last 10 minutes",
+  why:"Confirm cold-chain capacity for the first pooled order before we commit a date to the hospital group.",
+  ask:["The order volume and frequency we expect","Payment terms"],
+  need:["Confirmed capacity in writing, by month","A named contact for escalations"],
+  fu:[["Record the confirmed capacity in the launch plan","Operations","2026-12-08"],["Close the open cold-chain follow-up in the register","CEO office","2026-12-05"]]}
+];
+const REQ=[
+ {r:"Journalist interview on health access in Africa",obj:"",dec:false,a:"Decline",why:"No Q1 objective. Offer a written quote from the CEO office."},
+ {r:"Fund C asks for a 30-minute call on unit economics",obj:"O2",dec:true,a:"Accept",why:"Series A in due diligence; only the CEO can answer the pricing questions."},
+ {r:"Conference panel in Lisbon, March",obj:"",dec:false,a:"Decline",why:"Two days of travel for no objective this quarter. Revisit for Q2."},
+ {r:"Weekly sync with the new Kenya country lead",obj:"O1",dec:true,a:"Accept",why:"Launch objective; 30 minutes a week for the first month, then fortnightly."},
+ {r:"Vendor demo of a new CRM",obj:"O3",dec:false,a:"Delegate",why:"Serves the rhythm objective but needs no CEO decision. The CEO office evaluates and recommends."}
+];
+let curMtg="hosp";
+function renderPrep(){
+ $("#mtgSeg").innerHTML=MTG.map(m=>`<button data-k="${m.k}" class="${m.k===curMtg?"on":""}">${m.n.split(",")[0]}</button>`).join("");
+ document.querySelectorAll("#mtgSeg button").forEach(b=>b.onclick=()=>{curMtg=b.dataset.k;renderPrep();});
+ const m=MTG.find(x=>x.k===curMtg);const c=MET[MET.length-1];
+ $("#mtg").innerHTML=`<h2>${m.n}</h2><p class="small">${m.when}</p>
+ <p><b>Why we are there.</b> ${m.why}</p>
+ <p><b>Context from our numbers.</b> ${c.fac} facilities ordering, ${eur(c.orders)} of orders in November, ${runway(c)} months of runway.</p>
+ <p><b>What they will ask</b></p><ul>${m.ask.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p><b>What we need to leave with</b></p><ul>${m.need.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p><b>Follow-ups</b> (added to the commitments register after the meeting)</p><table><tbody>${m.fu.map(f=>`<tr><td>${f[0]}</td><td class="small">${f[1]}</td><td class="small">${f[2]}</td></tr>`).join("")}</tbody></table>`;
+ $("#guard").innerHTML=`<table><thead><tr><th>Request</th><th>Objective</th><th>Needs the CEO?</th><th>Answer</th><th>Why</th></tr></thead><tbody>${REQ.map(q=>`<tr><td>${q.r}</td><td class="small">${q.obj||"None"}</td><td class="small">${q.dec?"Yes":"No"}</td><td><span class="pill ${q.a==="Accept"?"p-green":q.a==="Delegate"?"p-blue":"p-amber"}">${q.a}</span></td><td class="small">${q.why}</td></tr>`).join("")}</tbody></table>`;
+}
 function init(){
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));$("#"+b.dataset.t).classList.remove("hide")}));
  const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};
  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
  [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
- renderAgenda();renderWeights();refresh();renderOps();go();window.addEventListener("hashchange",go);
+ renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();go();window.addEventListener("hashchange",go);
 }
 function renderAnswer(){
  const r=assess();

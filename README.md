@@ -8,7 +8,9 @@ How a CEO office turns a strategic question into a decision the leadership team 
 
 The case is fictional. Meridian Health Access is a health access company deciding where to launch demand aggregation for medicines first. The country data is real (World Bank, 2023).
 
-**The answer the toolkit reaches:** launch in Nigeria and Kenya, subject to a registration check. Zambia and Rwanda are flagged because the year 3 plan would need too large a share of their market. The seven tabs show every step from the question to the follow-through.
+**The answer the toolkit reaches:** launch in Nigeria and Kenya, subject to a registration check. Zambia and Rwanda are flagged because the year 3 plan would need too large a share of their market.
+
+**If you have five minutes:** open [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm) for how decisions become commitments with an owner and a date, then [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) and change a number in the monthly update to see the check block it.
 
 ## What is inside
 
@@ -19,6 +21,9 @@ The case is fictional. Meridian Health Access is a health access company decidin
 | Country assessment | Seven countries scored on market size, ability to pay, out-of-pocket share and external funding, with adjustable weights. Factors not yet validated are held neutral. |
 | Decision paper | A one-page memo generated from the model, with the recommendation, evidence, sensitivity checks, risks and the decisions requested. |
 | Execution | The recommended launch turned into workstreams with owners, milestones, dependencies and decision points, and a strategy scorecard against target. |
+| Company rhythm | The leadership cadence (weekly priorities, monthly review, quarterly objectives, board), this week's priorities, Q1 objectives with progress, and a commitments register that flags anything without an owner or a date. |
+| Investors | Series A pipeline with stale conversations flagged, the company metrics every update is built from, data room readiness by section, and a monthly investor update that is blocked if it quotes a number not in the metrics. |
+| Meeting prep | One-page briefs for a hospital group, an investor and a partner meeting, with follow-ups that feed the commitments register, and a check of incoming requests against the quarter's objectives. |
 | CEO office operations | Decision log, an action tracker that surfaces overdue items first, a grants tracker that drafts the next funder update from the data, and a one-page CEO briefing note for a funder call. |
 | Sources | The four World Bank indicators used, with links. |
 
