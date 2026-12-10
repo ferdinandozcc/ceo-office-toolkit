@@ -2,7 +2,7 @@
 
 # CEO Office toolkit
 
-How a Chief of Staff runs a CEO's agenda, shown working on a fictional health company.
+How a Chief of Staff runs a CEO's agenda, shown working on two fictional companies. One is a health distribution company, the other a group of health and sport schools. Switch between them at the top of the page.
 
 **[Live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/)** · no install, works on a phone
 
@@ -17,6 +17,8 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 | Fundraising and investors | The pipeline and its next steps, the metrics every update is built from, data room readiness, due diligence requests, the board pack and grants. | [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 | New opportunities and calls | Every call, tender or partnership checked against what the company has today. What is missing, what it costs to close and whether it closes before the deadline. The maximum the rules allow, go or no-go with a rule agreed in advance, and a handover to Operations with owners and dates. | [Opportunities](https://ferdinandozcc.github.io/ceo-office-toolkit/#opps) |
 | Acquisitions and integration | Each acquired company against its Day 1, 30-day and 100-day plan. Synergies against the deal case, with a line flagged when it runs below 80% of where the timeline says it should be. One definition per metric before a group number reaches the board, the key people to keep, and a board line written from the same numbers. | [Acquisitions](https://ferdinandozcc.github.io/ceo-office-toolkit/#acq) |
+| Run a portfolio of businesses | The same measures for every business unit against plan, and the monthly review with each unit's director prepared from those numbers. It opens with what went well, turns each red measure into a question and lists what the unit needs from the corporate centre. Each unit's P&L and funnel, what a price change does, and the synergies across units. | [Portfolio review](https://ferdinandozcc.github.io/ceo-office-toolkit/#review), [Schools](https://ferdinandozcc.github.io/ceo-office-toolkit/#schools) |
+| Decide where to grow | Markets scored on real public data with weights leadership can change, and a memo that says which weight would change the answer and what to check before deciding. | [Where to open next](https://ferdinandozcc.github.io/ceo-office-toolkit/#expand), [Country assessment](https://ferdinandozcc.github.io/ceo-office-toolkit/#countries) |
 | Strategic projects | A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. The hiring plan is tied to objectives. | [Research agenda to Execution](https://ferdinandozcc.github.io/ceo-office-toolkit/#agenda) |
 | Communication | A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm), [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 
@@ -37,10 +39,11 @@ The school figures are invented. The regional data is real and cited on the page
 1. Open the [Overview](https://ferdinandozcc.github.io/ceo-office-toolkit/) for the week at a glance.
 2. Open [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors), change a number in the monthly update and press *Check before sending*. The update is blocked because the number is not in the metrics.
 3. Open [Decision paper](https://ferdinandozcc.github.io/ceo-office-toolkit/#memo) to see a recommendation built from the model, with the evidence, the sensitivity checks and the decisions requested.
-
 4. Open [Acquisitions](https://ferdinandozcc.github.io/ceo-office-toolkit/#acq). Two of five synergy lines are behind the deal case, and three of four group metrics stay out of the board numbers because the acquired companies count them differently.
 
 5. Open [Opportunities](https://ferdinandozcc.github.io/ceo-office-toolkit/#opps). Two of five calls are a go. The ministry tender is a no-go because two requirements cannot be closed before its deadline, and the first grant draft asks for $36,000 less than the rules allow.
+6. Switch to Halcyon Health Education and open [Portfolio review](https://ferdinandozcc.github.io/ceo-office-toolkit/#review). Every school has at least one measure below plan. The review with the director of Sport Science opens with student satisfaction, which is above plan, before three questions and one overdue commitment.
+7. Open [Where to open next](https://ferdinandozcc.github.io/ceo-office-toolkit/#expand) and set the weight on market size to 10. The recommendation changes from Andalucía to Región de Murcia, and the memo says so.
 
 ## Opportunities, in four steps
 
@@ -53,11 +56,19 @@ The working tool for this tab is [bid-desk](https://github.com/ferdinandozcc/bid
 
 ## En español
 
-Cómo trabaja un Chief of Staff con la dirección, sobre una empresa ficticia. Ritmo de la compañía, preparación de reuniones, inversores, la integración de dos empresas adquiridas, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En la integración, cada empresa se sigue contra su plan de 100 días y cada sinergia contra el caso de la compra. En esa pestaña, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy. Se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
+Cómo trabaja un Chief of Staff con la dirección, sobre dos empresas ficticias que se eligen arriba de la página.
+
+En la primera, una empresa de distribución sanitaria, están el ritmo de la compañía, la preparación de reuniones, los inversores, la integración de dos empresas adquiridas, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En la integración, cada empresa se sigue contra su plan de 100 días y cada sinergia contra el caso de la compra. En oportunidades, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy, se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
+
+La segunda es un grupo de cuatro escuelas de salud y deporte. Tiene la revisión mensual con cada director de escuela, preparada con las mismas métricas para todas, y la cuenta de resultados y el embudo de matrícula de cada escuela. También muestra qué hace un cambio de precio, las sinergias entre escuelas, lo que vale un alumno que vuelve para un segundo programa y dónde abrir el próximo centro con datos públicos reales de las 17 comunidades autónomas.
 
 ## The data
 
-Meridian Health Access does not exist. It aggregates medicine orders from health facilities in Africa to lower prices. Every company figure is invented. The country data in the market sizing is real (World Bank, 2023). All tabs read the same data, so they never disagree with each other.
+Meridian Health Access does not exist. It aggregates medicine orders from health facilities in Africa to lower prices. Every company figure is invented. The country data in the market sizing is real (World Bank, 2023).
+
+Halcyon Health Education does not exist either, and every school figure is invented. The regional data in Where to open next is real: vocational training students and private share by region, population growth and nurses per head. One caveat is flagged on the page, because the source gives two different figures for Madrid.
+
+Within each company, all tabs read the same data, so they never disagree with each other.
 
 ## The strategic project, in five tabs
 
@@ -81,8 +92,10 @@ The question of the quarter is where to launch first. The answer the toolkit rea
 
 ## Data sources
 
-World Bank World Development Indicators, 2023:
-`SP.POP.TOTL`, `SH.XPD.CHEX.PC.CD`, `SH.XPD.OOPC.CH.ZS`, `SH.XPD.EHEX.CH.ZS`.
+- World Bank World Development Indicators, 2023: `SP.POP.TOTL`, `SH.XPD.CHEX.PC.CD`, `SH.XPD.OOPC.CH.ZS`, `SH.XPD.EHEX.CH.ZS`.
+- Vocational training (FP) students and private share by region, 2024-25 advance data from the Ministry of Education, as tabulated by CCOO Madrid (April 2026).
+- Population by region, INE, 1 January 2025 against 1 January 2024.
+- Nurses per 1,000 inhabitants by region, INE, Estadística de Profesionales Sanitarios Colegiados 2025.
 
 ## Run it
 
@@ -90,4 +103,4 @@ It is a single static HTML file with no build step and no dependencies. Open `do
 
 ---
 
-Built by Ferdinando Zanardi. Fictional company and grants; the method is the point.
+Built by Ferdinando Zanardi. Fictional companies, schools and grants; the method is the point.
