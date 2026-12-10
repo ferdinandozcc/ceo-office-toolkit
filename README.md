@@ -16,6 +16,7 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 | Multiply the CEO's time | A one-page brief before each meeting that matters, follow-ups after it, and a check on every request for the CEO's time against the quarter's objectives. | [Meeting prep](https://ferdinandozcc.github.io/ceo-office-toolkit/#prep) |
 | Fundraising and investors | The pipeline and its next steps, the metrics every update is built from, data room readiness, due diligence requests, the board pack and grants. | [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 | New opportunities and calls | Every call, tender or partnership checked against what the company has today. What is missing, what it costs to close and whether it closes before the deadline. The maximum the rules allow, go or no-go with a rule agreed in advance, and a handover to Operations with owners and dates. | [Opportunities](https://ferdinandozcc.github.io/ceo-office-toolkit/#opps) |
+| Acquisitions and integration | Each acquired company against its Day 1, 30-day and 100-day plan. Synergies against the deal case, with a line flagged when it runs below 80% of where the timeline says it should be. One definition per metric before a group number reaches the board, the key people to keep, and a board line written from the same numbers. | [Acquisitions](https://ferdinandozcc.github.io/ceo-office-toolkit/#acq) |
 | Strategic projects | A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. The hiring plan is tied to objectives. | [Research agenda to Execution](https://ferdinandozcc.github.io/ceo-office-toolkit/#agenda) |
 | Communication | A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm), [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 
@@ -25,7 +26,9 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 2. Open [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors), change a number in the monthly update and press *Check before sending*. The update is blocked because the number is not in the metrics.
 3. Open [Decision paper](https://ferdinandozcc.github.io/ceo-office-toolkit/#memo) to see a recommendation built from the model, with the evidence, the sensitivity checks and the decisions requested.
 
-4. Open [Opportunities](https://ferdinandozcc.github.io/ceo-office-toolkit/#opps). Two of five calls are a go. The ministry tender is a no-go because two requirements cannot be closed before its deadline, and the first grant draft asks for $36,000 less than the rules allow.
+4. Open [Acquisitions](https://ferdinandozcc.github.io/ceo-office-toolkit/#acq). Two of five synergy lines are behind the deal case, and three of four group metrics stay out of the board numbers because the acquired companies count them differently.
+
+5. Open [Opportunities](https://ferdinandozcc.github.io/ceo-office-toolkit/#opps). Two of five calls are a go. The ministry tender is a no-go because two requirements cannot be closed before its deadline, and the first grant draft asks for $36,000 less than the rules allow.
 
 ## Opportunities, in four steps
 
@@ -38,7 +41,7 @@ The working tool for this tab is [bid-desk](https://github.com/ferdinandozcc/bid
 
 ## En español
 
-Cómo trabaja un Chief of Staff con la dirección, sobre una empresa ficticia. Ritmo de la compañía, preparación de reuniones, inversores, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En esa pestaña, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy. Se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
+Cómo trabaja un Chief of Staff con la dirección, sobre una empresa ficticia. Ritmo de la compañía, preparación de reuniones, inversores, la integración de dos empresas adquiridas, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En la integración, cada empresa se sigue contra su plan de 100 días y cada sinergia contra el caso de la compra. En esa pestaña, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy. Se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
 
 ## The data
 
