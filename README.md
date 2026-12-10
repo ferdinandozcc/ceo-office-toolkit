@@ -29,6 +29,8 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 
 ## Opportunities, in four steps
 
+The working tool for this tab is [bid-desk](https://github.com/ferdinandozcc/bid-desk), on real public tender data: requirements with quotes, solvency partners from award history, and contract obligations and spend tracked after the award.
+
 1. **Requirements against what we have today.** Each requirement is either in place, in progress or missing, with the cost and the days to close it. A gap that cannot close at least 10 days before the deadline makes the opportunity a no-go for this round, and the reason is recorded.
 2. **The maximum request.** Units in the plan × the rate the rules pay × the share the funder covers, capped by the rules. If the draft is below the maximum, the page says by how much, and how many more units would reach the cap.
 3. **Go or no-go.** The rule is agreed before anything is scored. Eligible in time, an expected value of at least $3,000 per day of effort, and enough team capacity.
