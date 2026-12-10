@@ -75,6 +75,7 @@ footer a,.small a{color:var(--blue)}
   <button data-t="prep">Meeting prep</button>
   <button data-t="investors">Investors</button>
   <button data-t="opps">Opportunities</button>
+  <button data-t="acq">Acquisitions</button>
   <span class="navsep">Strategic project</span>
   <button data-t="agenda">1 Research agenda</button>
   <button data-t="sizing">2 Market sizing</button>
@@ -156,6 +157,18 @@ footer a,.small a{color:var(--blue)}
  </div>
 </section>
 
+
+<section id="acq" class="hide">
+ <div class="note">Two companies joined in the last three months. The CEO office runs the integration so the CEO's time goes to customers and investors. Every number on this tab is computed from the plan below it, and the board line is written from the same numbers.</div>
+ <div class="card"><h2>Integration at a glance</h2><p class="lead">Each acquired company against its Day 1, 30-day and 100-day plan, as of 2 December 2026.</p><div id="acqGlance"></div></div>
+ <div class="card"><h2>Synergies against the deal case</h2><p class="lead">Annual run-rate agreed in the deal case, what is already running, and what the timeline says should be running by now. A line is behind when it reaches less than 80% of where it should be today.</p><div id="syn"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>One definition per metric</h2><p class="lead">Before any group number reaches the board, the three companies have to count it the same way.</p><div id="kpiDef"></div></div>
+  <div class="card"><h2>Key people</h2><p class="lead">The people each company depends on, and what keeps them.</p><div id="keyPeople"></div></div>
+ </div>
+ <div class="card"><h2>Integration plan, open and overdue first</h2><p class="lead">Every task has an owner and a date. Overdue items go first on the weekly integration call.</p><div id="acqPlan"></div></div>
+ <div class="card memo"><h2>Board line on the integration</h2><p class="lead">Written from the numbers on this tab, so it can't say something the plan doesn't.</p><div id="acqBoard" class="brief"></div></div>
+</section>
 
 <section id="opps" class="hide">
  <div class="note">Every new call, tender or partnership goes through the same four steps before it takes anyone's time. Check the requirements against what we have today, size the most the rules allow us to ask for, decide go or no-go with a rule agreed in advance, and hand the winners to Operations with owners and dates. The opportunities and their rules are fictional.</div>
@@ -513,6 +526,7 @@ const MAP=[
  ["Multiply the CEO's time","A one-page brief before each meeting that matters, follow-ups after it, and a check on every request for the CEO's time.","prep","Meeting prep"],
  ["Fundraising and investors","The pipeline and its next steps, the metrics every update is built from, the data room, due diligence requests, the board pack and grants.","investors","Investors"],
  ["New opportunities and calls","Check each call or tender against what we have today, find what is missing and what it costs to close, ask for the maximum the rules allow, and hand the winners to Operations.","opps","Opportunities"],
+ ["Acquisitions and integration","Each acquired company against its Day 1, 30-day and 100-day plan, synergies against the deal case, one definition per metric before it reaches the board, and the key people to keep.","acq","Acquisitions"],
  ["Strategic projects","A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. Hiring plans tied to objectives.","agenda","Strategic project, tabs 1 to 5"],
  ["Communication","A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls.","rhythm","Company rhythm and Investors"]
 ];
@@ -531,6 +545,79 @@ const DD=[
 const BOARD=[["Metrics against plan, November",true],["Launch decision paper, Nigeria and Kenya",true],["Series A pipeline and timeline",true],["Hiring plan, Q1 2027",true],["Risks and decisions needed",false]];
 function stDD(d){return d.s==="Done"?"p-green":new Date(d.due)<NOW?"p-red":d.s==="Not started"?"p-amber":"p-blue"}
 function go2(t){document.querySelector(`#nav button[data-t="${t}"]`).click();window.scrollTo(0,0)}
+// ---------------- Acquisitions ----------------
+const ACQ=[
+ {id:"PL",n:"PharmaLink Kenya",what:"Medicine distributor in Nairobi, 42 staff",closed:"2026-09-01"},
+ {id:"MS",n:"MedSupply Lagos",what:"Hospital supplies wholesaler, 28 staff",closed:"2026-11-03"}
+];
+const IPLAN=[
+ {a:"PL",ph:"Day 1",t:"Announce to staff, customers and suppliers",o:"CEO",due:"2026-09-01",done:true},
+ {a:"PL",ph:"Day 1",t:"Bank mandates and payment approvals moved to group rules",o:"Finance",due:"2026-09-01",done:true},
+ {a:"PL",ph:"30 days",t:"Customer list merged into one CRM",o:"Commercial",due:"2026-10-01",done:true},
+ {a:"PL",ph:"30 days",t:"Monthly reporting in the group format",o:"Finance",due:"2026-10-01",done:true},
+ {a:"PL",ph:"100 days",t:"Purchasing moved to the group's pooled orders",o:"Operations",due:"2026-12-10",done:false},
+ {a:"PL",ph:"100 days",t:"Warehouse consolidated into the Nairobi hub",o:"Operations",due:"2026-11-28",done:false},
+ {a:"PL",ph:"100 days",t:"Pay bands aligned with the group",o:"People",due:"2026-12-10",done:false},
+ {a:"MS",ph:"Day 1",t:"Announce to staff, customers and suppliers",o:"CEO",due:"2026-11-03",done:true},
+ {a:"MS",ph:"Day 1",t:"Bank mandates and payment approvals moved to group rules",o:"Finance",due:"2026-11-03",done:true},
+ {a:"MS",ph:"30 days",t:"Customer list merged into one CRM",o:"Commercial",due:"2026-12-03",done:false},
+ {a:"MS",ph:"30 days",t:"Monthly reporting in the group format",o:"Finance",due:"2026-11-30",done:false},
+ {a:"MS",ph:"100 days",t:"Cross-sell of Meridian pooled orders to MedSupply hospitals",o:"Commercial",due:"2027-02-11",done:false}
+];
+const SYN=[
+ {a:"PL",l:"Pooled purchasing on medicines",b:"pooled purchasing at PharmaLink",ty:"Cost",plan:180000,now:95000,start:"2026-09-01",full:"2027-03-01",o:"Operations"},
+ {a:"PL",l:"One warehouse in Nairobi",b:"the single Nairobi warehouse",ty:"Cost",plan:120000,now:20000,start:"2026-09-01",full:"2027-01-01",o:"Operations"},
+ {a:"PL",l:"Meridian facilities ordering through PharmaLink",b:"Meridian facilities ordering through PharmaLink",ty:"Revenue",plan:250000,now:140000,start:"2026-09-01",full:"2027-06-01",o:"Commercial"},
+ {a:"MS",l:"Shared finance and back office",b:"the shared back office with MedSupply",ty:"Cost",plan:60000,now:10000,start:"2026-11-03",full:"2027-05-03",o:"Finance"},
+ {a:"MS",l:"Hospital customers buying pooled orders",b:"MedSupply hospitals buying pooled orders",ty:"Revenue",plan:300000,now:0,start:"2026-11-03",full:"2027-11-03",o:"Commercial"}
+];
+const KDEF=[
+ {k:"Active customer",m:"Ordered in the last 90 days",pl:"Ordered in the last 90 days",ms:"Has an open account"},
+ {k:"Gross margin",m:"After freight and cold chain",pl:"After freight and cold chain",ms:"Before freight"},
+ {k:"Order fill rate",m:"Lines delivered in full and on time",pl:"Lines delivered in full",ms:"Not measured"},
+ {k:"Days of stock",m:"Stock value over average daily cost of sales",pl:"Stock value over average daily cost of sales",ms:"Stock value over average daily cost of sales"}
+];
+const KEYP=[
+ {a:"PL",r:"Managing director",keep:"Retention bonus over 18 months, signed",s:"Secured"},
+ {a:"PL",r:"Head of purchasing",keep:"New role leading group purchasing, agreed",s:"Secured"},
+ {a:"PL",r:"Warehouse manager",keep:"Role changes with the consolidation. Operations talks to them by 5 December",s:"At risk"},
+ {a:"MS",r:"Founder and managing director",keep:"Earn-out tied to the hospital cross-sell",s:"Secured"},
+ {a:"MS",r:"Key account manager, top 10 hospitals",keep:"The CEO made an offer, and the answer is due 9 December",s:"At risk"}
+];
+const DAY=864e5;
+function synCalc(x){
+ const t0=new Date(x.start),t1=new Date(x.full);
+ const share=Math.max(0,Math.min(1,(NOW-t0)/(t1-t0)));
+ const exp=Math.round(x.plan*share/1000)*1000;
+ const behind=exp>0&&x.now<0.8*exp;
+ return {...x,exp,share,behind};
+}
+function acqStatus(){
+ return ACQ.map(a=>{
+  const items=IPLAN.filter(i=>i.a===a.id);
+  const ph=["Day 1","30 days","100 days"].map(p=>{const it=items.filter(i=>i.ph===p);return {p,done:it.filter(i=>i.done).length,n:it.length}});
+  const over=items.filter(i=>!i.done&&new Date(i.due)<NOW).length;
+  const days=Math.round((NOW-new Date(a.closed))/DAY);
+  const syn=SYN.filter(x=>x.a===a.id).map(synCalc);
+  return {...a,ph,over,days,syn,plan:syn.reduce((s,x)=>s+x.plan,0),now:syn.reduce((s,x)=>s+x.now,0),risk:KEYP.filter(k=>k.a===a.id&&k.s==="At risk").length};
+ });
+}
+const usdA=n=>"$"+Math.round(n).toLocaleString("en-US");
+function renderAcq(){
+ const st=acqStatus(),S=SYN.map(synCalc),nm=id=>ACQ.find(a=>a.id===id).n;
+ $("#acqGlance").innerHTML=`<table><thead><tr><th>Company</th><th>Days since closing</th><th>Day 1</th><th>30 days</th><th>100 days</th><th>Overdue</th><th>Synergies running</th><th>Key people at risk</th></tr></thead><tbody>${st.map(a=>`<tr><td><b>${a.n}</b><div class="small">${a.what}</div></td><td class="n">${a.days}</td>${a.ph.map(p=>`<td><span class="pill ${p.done===p.n?"p-green":"p-blue"}">${p.done} of ${p.n}</span></td>`).join("")}<td><span class="pill ${a.over?"p-red":"p-green"}">${a.over}</span></td><td class="n">${usdA(a.now)} of ${usdA(a.plan)}</td><td><span class="pill ${a.risk?"p-amber":"p-green"}">${a.risk}</span></td></tr>`).join("")}</tbody></table>`;
+ const tot=S.reduce((s,x)=>s+x.plan,0),run=S.reduce((s,x)=>s+x.now,0),exp=S.reduce((s,x)=>s+x.exp,0),beh=S.filter(x=>x.behind);
+ $("#syn").innerHTML=`<p class="small"><b>${usdA(run)}</b> a year is already running against <b>${usdA(exp)}</b> the timeline expects by now and <b>${usdA(tot)}</b> in the deal case. <b>${beh.length} of ${S.length} lines are behind.</b></p><table><thead><tr><th>Synergy</th><th>Type</th><th>Owner</th><th class="n">Deal case</th><th class="n">Expected by now</th><th class="n">Running</th><th>Full by</th><th>Status</th></tr></thead><tbody>${S.map(x=>`<tr><td>${x.l}<div class="small">${nm(x.a)}</div></td><td class="small">${x.ty}</td><td class="small">${x.o}</td><td class="n">${usdA(x.plan)}</td><td class="n">${usdA(x.exp)}</td><td class="n">${usdA(x.now)}</td><td class="small">${x.full}</td><td><span class="pill ${x.behind?"p-red":"p-green"}">${x.behind?"Behind":"On track"}</span></td></tr>`).join("")}</tbody></table>`;
+ $("#kpiDef").innerHTML=`<table><thead><tr><th>Metric</th><th>Group definition</th><th>PharmaLink</th><th>MedSupply</th></tr></thead><tbody>${KDEF.map(k=>{const c=v=>`<span class="pill ${v===k.m?"p-green":"p-red"}">${v===k.m?"Same":"Different"}</span><div class="small">${v===k.m?"":v}</div>`;return `<tr><td><b>${k.k}</b></td><td class="small">${k.m}</td><td>${c(k.pl)}</td><td>${c(k.ms)}</td></tr>`}).join("")}</tbody></table><p class="small">${KDEF.filter(k=>k.pl!==k.m||k.ms!==k.m).length} of ${KDEF.length} metrics are not yet counted the same way, so they stay out of the group numbers until they are.</p>`;
+ $("#keyPeople").innerHTML=`<table><thead><tr><th>Role</th><th>What keeps them</th><th>Status</th></tr></thead><tbody>${KEYP.map(k=>`<tr><td>${k.r}<div class="small">${nm(k.a)}</div></td><td class="small">${k.keep}</td><td><span class="pill ${k.s==="Secured"?"p-green":"p-amber"}">${k.s}</span></td></tr>`).join("")}</tbody></table>`;
+ const pst=i=>i.done?"Done":new Date(i.due)<NOW?"Overdue":"Open",ord={"Overdue":0,"Open":1,"Done":2};
+ const rows=[...IPLAN].sort((a,b)=>ord[pst(a)]-ord[pst(b)]||a.due.localeCompare(b.due));
+ $("#acqPlan").innerHTML=`<table><thead><tr><th>Task</th><th>Company</th><th>Phase</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${rows.map(i=>`<tr><td>${i.t}</td><td class="small">${nm(i.a)}</td><td class="small">${i.ph}</td><td class="small">${i.o}</td><td class="small">${i.due}</td><td><span class="pill ${pillFor(pst(i))}">${pst(i)}</span></td></tr>`).join("")}</tbody></table>`;
+ const over=IPLAN.filter(i=>pst(i)==="Overdue"),risk=KEYP.filter(k=>k.s==="At risk");
+ $("#acqBoard").innerHTML=`<p>Both acquisitions are integrating. ${usdA(run)} a year in synergies is already running, against ${usdA(exp)} the plan expects by now and ${usdA(tot)} in the deal case.</p>
+ <p>${beh.length} of ${S.length} synergy lines are behind, ${beh.map(x=>x.b).join(" and ")}. ${over.length} integration tasks are overdue, and the oldest is "${[...over].sort((x,y)=>x.due.localeCompare(y.due))[0].t}" at ${nm([...over].sort((x,y)=>x.due.localeCompare(y.due))[0].a)}.</p>
+ <p>${risk.length} key people are at risk, and each has a conversation booked before the middle of December. ${KDEF.filter(k=>k.pl!==k.m||k.ms!==k.m).length} group metrics stay out of the board numbers until all companies count them the same way.</p>`;
+}
 function renderOverview(){
  $("#mapRows").innerHTML=MAP.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td><a data-go="${m[2]}">${m[3]} →</a></td></tr>`).join("");
  document.querySelectorAll("#mapRows a").forEach(a=>a.onclick=()=>go2(a.dataset.go));
@@ -543,6 +630,7 @@ function renderOverview(){
  <li><b>${MTG.length+1} meetings to prepare</b> this week, each with a one-page brief.</li>
  <li><b>${staleInv.length} investor conversations</b> have no next step or have gone quiet for three weeks.</li>
  <li><b>${oppDecide().filter(o=>o.go).length} of ${OPP.length} opportunities are a go</b>, and ${oppDecide().filter(o=>o.go&&o.draft<o.max).length} draft requests are below what the rules allow.</li>
+ <li><b>${SYN.map(synCalc).filter(x=>x.behind).length} synergy lines are behind</b> the deal case timeline, and ${IPLAN.filter(i=>!i.done&&new Date(i.due)<NOW).length} integration tasks are overdue.</li>
  <li><b>${DD.filter(d=>d.s!=="Done").length} due diligence requests</b> from Fund C are still open.</li>
  <li><b>${c.fac} facilities</b> ordered in November, and cash covers <b>${runway(c)} months</b>.</li></ul>`;
 }
@@ -564,7 +652,7 @@ function init(){
  const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};
  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
  [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
- renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAdditions();renderOverview();
+ renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAcq();renderAdditions();renderOverview();
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>$("#answer").classList.toggle("hide",!STRAT.includes(b.dataset.t))));
  go();window.addEventListener("hashchange",go);
 }
