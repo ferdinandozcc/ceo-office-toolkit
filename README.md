@@ -27,6 +27,7 @@ The same office runs a second fictional company, **Halcyon Health Education**, a
 | Tab | What it answers |
 |---|---|
 | [Schools](https://ferdinandozcc.github.io/ceo-office-toolkit/#schools) | Which schools make money, where each enrolment funnel leaks against the group, what a price change does to students and contribution, and which synergies across schools are already running. |
+| [Portfolio review](https://ferdinandozcc.github.io/ceo-office-toolkit/#review) | The same six measures for every school against plan, and the preparation for the general manager's monthly hour with each school director. It opens with what went well, turns each red measure into a question, checks last month's commitments and lists what the school needs from the corporate centre. It also shows what a student is worth to the group when they come back for a second programme. |
 | [Where to open next](https://ferdinandozcc.github.io/ceo-office-toolkit/#expand) | Spain's 17 regions scored on public data (FP students and private share from the Ministry of Education, population growth and nurses per head from INE) with adjustable weights. A memo recommends a region, says which weight would change the answer, and lists what to check before deciding. |
 
 The school figures are invented. The regional data is real and cited on the page.
