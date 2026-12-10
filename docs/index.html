@@ -59,6 +59,7 @@ footer a,.small a{color:var(--blue)}
 .answer{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px}
 .answer a{color:var(--blue);font-weight:600;white-space:nowrap;cursor:pointer}
 .brief p{margin:0 0 8px}.brief ul{margin:0 0 8px;padding-left:20px}.brief li{margin-bottom:4px}
+.cosel{display:flex;gap:6px;align-items:center;margin:8px 0 4px;font-size:12.5px;color:#c9d3e6}.cosel button{background:transparent;border:1px solid #4a5a7a;color:#dfe6f3;border-radius:16px;padding:3px 12px;cursor:pointer;font-size:12.5px}.cosel button.on{background:#fff;color:#182543;border-color:#fff;font-weight:600}
 @media(max-width:900px){.grid2,.grid3,.ctrl{grid-template-columns:1fr}}
 </style>
 </head>
@@ -66,9 +67,10 @@ footer a,.small a{color:var(--blue)}
 <header><div class="hwrap">
  <div class="brand">
   <div><h1>CEO Office toolkit</h1>
-  <div class="sub">How a Chief of Staff runs a CEO's agenda, shown on Meridian Health Access, a fictional health company</div></div>
+  <div class="sub" id="coSub">How a Chief of Staff runs a CEO's agenda, shown on Meridian Health Access, a fictional health company</div></div>
   <span class="badge-demo">Demo · Ferdinando Zanardi</span>
  </div>
+ <div class="cosel">Company:<button data-co="meridian" class="on">Meridian Health Access · health distribution</button><button data-co="halcyon">Halcyon Health Education · education group</button></div>
  <nav id="nav">
   <button data-t="overview" class="on">Overview</button>
   <button data-t="rhythm">Company rhythm</button>
@@ -76,13 +78,15 @@ footer a,.small a{color:var(--blue)}
   <button data-t="investors">Investors</button>
   <button data-t="opps">Opportunities</button>
   <button data-t="acq">Acquisitions</button>
-  <span class="navsep">Strategic project</span>
+  <span class="navsep" id="navStrat">Strategic project</span>
   <button data-t="agenda">1 Research agenda</button>
   <button data-t="sizing">2 Market sizing</button>
   <button data-t="countries">3 Country assessment</button>
   <button data-t="memo">4 Decision paper</button>
   <button data-t="exec">5 Execution</button>
   <button data-t="sources">Sources</button>
+  <button data-t="schools" data-co="halcyon">Schools</button>
+  <button data-t="expand" data-co="halcyon">Where to open next</button>
  </nav>
 </div></header>
 
@@ -170,6 +174,25 @@ footer a,.small a{color:var(--blue)}
  <div class="card memo"><h2>Board line on the integration</h2><p class="lead">Written from the numbers on this tab, so it can't say something the plan doesn't.</p><div id="acqBoard" class="brief"></div></div>
 </section>
 
+<section id="schools" class="hide">
+ <div class="note">Halcyon Health Education is a fictional group of four health and sport schools. Every figure on this tab is invented, and every total is computed from the rows below it. The question it answers is which schools make money, where the enrolment funnel leaks, and what a price change would do.</div>
+ <div class="card"><h2>P&amp;L by school, academic year 2025-26</h2><p class="lead">Revenue is students times net price. Direct cost covers teaching and campus. Marketing is the cost of every lead, so a weak funnel shows up as a higher cost per student.</p><div id="schPL"></div></div>
+ <div class="card"><h2>Enrolment funnel by school</h2><p class="lead">From lead to application, to enrolment, to the student who actually starts. The weakest step of each school is marked, because that is where one point of conversion is worth most.</p><div id="schFunnel"></div></div>
+ <div class="card"><h2>Price change, one programme at a time</h2><p class="lead">The response of demand to price is an assumption to replace with the group's own data from past price changes. Here a 1% higher price loses the share of starts set below.</p>
+  <div class="ctrl" id="priceCtrl"></div><div id="priceOut"></div></div>
+ <div class="card"><h2>Synergies across schools</h2><p class="lead">What the group saves or gains by running some functions once instead of four times.</p><div id="schSyn"></div></div>
+</section>
+
+<section id="expand" class="hide">
+ <div class="note">Where should the group open its next campus? Each region is scored on public data, with weights the leadership team can change. The memo below is written from the scores, and it says how much the answer depends on the weights.</div>
+ <div class="card"><h2>Regions scored on public data</h2><p class="lead">Each criterion is scaled from 0 to 5 across the 17 regions. A region where the group already has a campus loses points, because a second campus there takes students from the first.</p>
+  <div class="ctrl" id="exWeights"></div>
+  <div style="overflow-x:auto"><table id="exTbl"><thead><tr><th>Rank</th><th>Region</th><th class="n">FP students</th><th class="n">Private share</th><th class="n">Population growth</th><th class="n">Nurses per 1,000</th><th>Campus today</th><th class="n">Score</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" style="margin-top:8px">Sources. FP students and private share, 2024-25 advance data from the Ministry of Education, as tabulated by CCOO Madrid (April 2026); the same report gives a different figure for Madrid in its text, so the annex figure is used and flagged. Population, INE, 1 January 2025 against 1 January 2024. Nurses per 1,000 inhabitants, INE Estadística de Profesionales Sanitarios Colegiados 2025, read from the regional map; fewer nurses per head is read as more demand for health training. Campuses are invented.</p>
+ </div>
+ <div class="card memo"><h2>Recommendation memo</h2><p class="lead">Generated from the scores above. Change a weight and it rewrites itself.</p><div id="exMemo" class="brief"></div></div>
+</section>
+
 <section id="opps" class="hide">
  <div class="note">Every new call, tender or partnership goes through the same four steps before it takes anyone's time. Check the requirements against what we have today, size the most the rules allow us to ask for, decide go or no-go with a rule agreed in advance, and hand the winners to Operations with owners and dates. The opportunities and their rules are fictional.</div>
  <div class="card"><h2>Opportunity pipeline</h2><p class="lead">Sorted by expected value per day of effort. Expected value is the maximum we can request times the probability of winning.</p><div id="oppPipe"></div></div>
@@ -250,7 +273,7 @@ footer a,.small a{color:var(--blue)}
  </div>
 </section>
 </main>
-<footer>Demo. Meridian Health Access does not exist; country data is real (World Bank, 2023). Built by Ferdinando Zanardi · <a href="https://github.com/ferdinandozcc/ceo-office-toolkit">code on GitHub</a></footer>
+<footer>Demo. Meridian Health Access and Halcyon Health Education do not exist. Country data is real (World Bank, 2023), and regional data for Spain is real (Ministry of Education, INE). Built by Ferdinando Zanardi · <a href="https://github.com/ferdinandozcc/ceo-office-toolkit">code on GitHub</a></footer>
 
 <script>
 // Evidence: World Bank WDI, 2023 values.
@@ -618,6 +641,85 @@ function renderAcq(){
  <p>${beh.length} of ${S.length} synergy lines are behind, ${beh.map(x=>x.b).join(" and ")}. ${over.length} integration tasks are overdue, and the oldest is "${[...over].sort((x,y)=>x.due.localeCompare(y.due))[0].t}" at ${nm([...over].sort((x,y)=>x.due.localeCompare(y.due))[0].a)}.</p>
  <p>${risk.length} key people are at risk, and each has a conversation booked before the middle of December. ${KDEF.filter(k=>k.pl!==k.m||k.ms!==k.m).length} group metrics stay out of the board numbers until all companies count them the same way.</p>`;
 }
+// ---------------- Halcyon Health Education (fictional education group) ----------------
+const SCH=[
+ {id:"fp",n:"Halcyon FP Sanidad",what:"Vocational health programmes, two campuses",leads:9800,apps:2450,enr:1320,starts:1190,price:5400,direct:2650,mktPerLead:38},
+ {id:"fis",n:"Halcyon School of Physiotherapy",what:"Degree and postgraduate, one campus",leads:2600,apps:820,enr:410,starts:395,price:9800,direct:5200,mktPerLead:61},
+ {id:"pg",n:"Halcyon Postgraduate Pharma",what:"Online master's programmes",leads:7200,apps:960,enr:520,starts:470,price:6900,direct:1900,mktPerLead:44},
+ {id:"dep",n:"Halcyon Sport Science",what:"Vocational and short courses, one campus",leads:4100,apps:700,enr:300,starts:255,price:4200,direct:2900,mktPerLead:35}
+];
+const HSYN=[
+ {l:"One admissions team and call centre for all schools",ty:"Cost",v:310000,s:"Live"},
+ {l:"One learning platform licence instead of four",ty:"Cost",v:140000,s:"Live"},
+ {l:"Shared paid media buying",ty:"Cost",v:220000,s:"In progress"},
+ {l:"FP graduates offered a degree or master's at a sister school",ty:"Revenue",v:380000,s:"Pilot"},
+ {l:"Shared finance and HR",ty:"Cost",v:160000,s:"Planned"}
+];
+const PR={school:"fp",chg:5,elast:0.8};
+const eurH=n=>"€"+Math.round(n).toLocaleString("en-GB");
+function schPL(x,price,starts){price=price??x.price;starts=starts??x.starts;const rev=starts*price,dir=starts*x.direct,mkt=x.leads*x.mktPerLead,m=rev-dir-mkt;return {rev,dir,mkt,m,mp:rev?m/rev*100:0,cps:mkt/starts}}
+function renderSchools(){
+ const rows=SCH.map(x=>({...x,...schPL(x)}));const T=k=>rows.reduce((a,r)=>a+r[k],0);
+ $("#schPL").innerHTML=`<table><thead><tr><th>School</th><th class="n">Students starting</th><th class="n">Net price</th><th class="n">Revenue</th><th class="n">Direct cost</th><th class="n">Marketing</th><th class="n">Contribution</th><th class="n">Margin</th><th class="n">Marketing per student</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.n}</b><div class="small">${r.what}</div></td><td class="n">${r.starts.toLocaleString("en-GB")}</td><td class="n">${eurH(r.price)}</td><td class="n">${eurH(r.rev)}</td><td class="n">${eurH(r.dir)}</td><td class="n">${eurH(r.mkt)}</td><td class="n"><b>${eurH(r.m)}</b></td><td><span class="pill ${r.mp>=30?"p-green":r.mp>=15?"p-amber":"p-red"}">${r.mp.toFixed(0)}%</span></td><td class="n">${eurH(r.cps)}</td></tr>`).join("")}</tbody><tfoot><tr><td><b>Group</b></td><td class="n"><b>${T("starts").toLocaleString("en-GB")}</b></td><td></td><td class="n"><b>${eurH(T("rev"))}</b></td><td class="n">${eurH(T("dir"))}</td><td class="n">${eurH(T("mkt"))}</td><td class="n"><b>${eurH(T("m"))}</b></td><td><b>${(T("m")/T("rev")*100).toFixed(0)}%</b></td><td></td></tr></tfoot></table>`;
+ const steps=[["Lead to application","leads","apps"],["Application to enrolment","apps","enr"],["Enrolment to start","enr","starts"]];
+ const avg=steps.map(([,a,b])=>SCH.reduce((s,x)=>s+x[b],0)/SCH.reduce((s,x)=>s+x[a],0));
+ $("#schFunnel").innerHTML=`<table><thead><tr><th>School</th><th class="n">Leads</th>${steps.map(st=>`<th class="n">${st[0]}</th>`).join("")}<th>Weakest step against the group</th></tr></thead><tbody>${SCH.map(x=>{const c=steps.map(([,a,b])=>x[b]/x[a]);const gap=c.map((v,i)=>v/avg[i]);const w=gap.indexOf(Math.min(...gap));return `<tr><td><b>${x.n}</b></td><td class="n">${x.leads.toLocaleString("en-GB")}</td>${c.map((v,i)=>`<td class="n" style="${i===w?"color:var(--red);font-weight:700":""}">${(v*100).toFixed(0)}%</td>`).join("")}<td class="small">${steps[w][0]}, ${(c[w]*100).toFixed(0)}% against ${(avg[w]*100).toFixed(0)}% for the group</td></tr>`}).join("")}</tbody></table>`;
+ $("#priceCtrl").innerHTML=`<div><label>Programme</label><select id="prSch">${SCH.map(x=>`<option value="${x.id}" ${x.id===PR.school?"selected":""}>${x.n}</option>`).join("")}</select></div><div><label>Price change <b id="prChgV">${PR.chg>0?"+":""}${PR.chg}%</b></label><input type="range" id="prChg" min="-15" max="15" value="${PR.chg}"></div><div><label>Starts lost per 1% of price <span class="tag as">Assumption</span> <b id="prElV">${PR.elast.toFixed(1)}%</b></label><input type="range" id="prEl" min="0" max="20" value="${PR.elast*10}"></div>`;
+ $("#prSch").onchange=e=>{PR.school=e.target.value;renderPrice()};
+ $("#prChg").oninput=e=>{PR.chg=+e.target.value;$("#prChgV").textContent=(PR.chg>0?"+":"")+PR.chg+"%";renderPrice()};
+ $("#prEl").oninput=e=>{PR.elast=+e.target.value/10;$("#prElV").textContent=PR.elast.toFixed(1)+"%";renderPrice()};
+ renderPrice();
+ const tot=HSYN.reduce((a,x)=>a+x.v,0),live=HSYN.filter(x=>x.s==="Live").reduce((a,x)=>a+x.v,0);
+ $("#schSyn").innerHTML=`<p class="small"><b>${eurH(live)}</b> a year is already running, out of <b>${eurH(tot)}</b> identified. That is ${(tot/T("m")*100).toFixed(0)}% of the group's contribution today.</p><table><thead><tr><th>Synergy</th><th>Type</th><th class="n">A year</th><th>Status</th></tr></thead><tbody>${HSYN.map(x=>`<tr><td>${x.l}</td><td class="small">${x.ty}</td><td class="n">${eurH(x.v)}</td><td><span class="pill ${x.s==="Live"?"p-green":x.s==="Planned"?"p-grey":"p-blue"}">${x.s}</span></td></tr>`).join("")}</tbody></table>`;
+}
+function renderPrice(){
+ const x=SCH.find(s=>s.id===PR.school),b=schPL(x);
+ const price=x.price*(1+PR.chg/100),starts=Math.round(x.starts*(1-PR.elast*PR.chg/100)),a=schPL(x,price,starts);
+ const be=PR.chg>0?(()=>{for(let e=0;e<=20;e+=0.1){const st=x.starts*(1-e*PR.chg/100);if(schPL(x,price,st).m<b.m)return e}return null})():null;
+ $("#priceOut").innerHTML=`<table><thead><tr><th></th><th class="n">Net price</th><th class="n">Students starting</th><th class="n">Revenue</th><th class="n">Contribution</th></tr></thead><tbody><tr><td>Today</td><td class="n">${eurH(x.price)}</td><td class="n">${x.starts}</td><td class="n">${eurH(b.rev)}</td><td class="n">${eurH(b.m)}</td></tr><tr><td><b>With the change</b></td><td class="n">${eurH(price)}</td><td class="n">${starts}</td><td class="n">${eurH(a.rev)}</td><td class="n"><b>${eurH(a.m)}</b></td></tr></tbody></table>
+ <p class="small" style="margin-top:6px">${a.m>=b.m?`The change adds <b>${eurH(a.m-b.m)}</b> of contribution`:`The change costs <b>${eurH(b.m-a.m)}</b> of contribution`}.${be!=null?` It stops paying if more than ${be.toFixed(1)}% of starts are lost per 1% of price, so that is the number to test before deciding.`:""}</p>`;
+}
+const REG=[
+ ["Andalucía",206216,29.13,8722017,8628026,6.52],["Aragón",25263,35.9,1362842,1349372,7.47],["Asturias",15572,21.3,1008391,1008874,8.31],
+ ["Illes Balears",17856,20.9,1257759,1232014,6.25],["Canarias",34280,8.7,2273285,2238336,8.34],["Cantabria",11910,30.2,594819,591164,9.45],
+ ["Castilla-La Mancha",45215,10.85,2126424,2101404,6.44],["Castilla y León",41666,27.6,2396963,2390452,8.38],["Cataluña",226104,42.49,8169211,8021153,7.88],
+ ["Comunitat Valenciana",132607,25.1,5435557,5319448,6.39],["Extremadura",19205,13.9,1052493,1053458,8.45],["Galicia",49988,19.5,2713548,2705741,5.38],
+ ["La Rioja",7171,28.6,327245,324009,6.65],["Comunidad de Madrid",128697,37.6,7131676,7002363,7.50],["Región de Murcia",33056,28.75,1598394,1569706,5.24],
+ ["Navarra",12382,18.1,686720,678093,8.97],["País Vasco",47271,43.8,2238674,2227746,8.91]
+].map(([n,fp,priv,p25,p24,nur])=>({n,fp,priv,grow:(p25/p24-1)*100,nur}));
+const CAMPUS=new Set(["Comunidad de Madrid","Cataluña","Comunitat Valenciana"]);
+const EW={fp:30,priv:25,grow:20,nur:25};
+const EWN={fp:"Market size (FP students)",priv:"Private share of FP",grow:"Population growth",nur:"Fewer nurses per head"};
+const EWS={fp:"the size of its FP market",priv:"the share of FP in private centres",grow:"population growth",nur:"the shortage of nurses"};
+function exScale(v){const mn=Math.min(...v),mx=Math.max(...v);return v.map(x=>mx===mn?2.5:(x-mn)/(mx-mn)*5)}
+function exScore(w=EW){
+ const s={fp:exScale(REG.map(r=>r.fp)),priv:exScale(REG.map(r=>r.priv)),grow:exScale(REG.map(r=>r.grow)),nur:exScale(REG.map(r=>-r.nur))};
+ const tw=Object.values(w).reduce((a,b)=>a+b,0)||1;
+ return REG.map((r,i)=>{const raw=Object.keys(w).reduce((a,k)=>a+w[k]*s[k][i],0)/tw;return {...r,sc:Object.fromEntries(Object.keys(s).map(k=>[k,s[k][i]])),score:raw*(CAMPUS.has(r.n)?0.7:1),campus:CAMPUS.has(r.n)}}).sort((a,b)=>b.score-a.score);
+}
+function renderExpand(){
+ $("#exWeights").innerHTML=Object.keys(EW).map(k=>`<div><label>${EWN[k]} <span class="tag ev">Evidence</span> <b id="ew_${k}">${EW[k]}</b></label><input type="range" min="0" max="40" value="${EW[k]}" data-k="${k}"></div>`).join("");
+ document.querySelectorAll("#exWeights input").forEach(el=>el.addEventListener("input",e=>{EW[e.target.dataset.k]=+e.target.value;$("#ew_"+e.target.dataset.k).textContent=e.target.value;renderExpandTbl()}));
+ renderExpandTbl();
+}
+function renderExpandTbl(){
+ const r=exScore();
+ $("#exTbl tbody").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.n}</b></td><td class="n">${x.fp.toLocaleString("en-GB")}</td><td class="n">${x.priv.toFixed(1)}%</td><td class="n">${x.grow.toFixed(1)}%</td><td class="n">${x.nur.toFixed(2)}</td><td>${x.campus?'<span class="pill p-grey">Yes</span>':""}</td><td class="n"><b>${x.score.toFixed(2)}</b></td></tr>`).join("");
+ const top=r[0],second=r[1];
+ const flips=Object.keys(EW).map(k=>{const w2={...EW,[k]:EW[k]+10},w3={...EW,[k]:Math.max(0,EW[k]-10)};const a=exScore(w2)[0].n,b=exScore(w3)[0].n;return {k,up:a,down:b}}).filter(f=>f.up!==top.n||f.down!==top.n);
+ const why=Object.keys(EW).sort((a,b)=>top.sc[b]*EW[b]-top.sc[a]*EW[a]).slice(0,2).map(k=>EWS[k]);
+ $("#exMemo").innerHTML=`<p><b>Recommendation.</b> Open the next campus in <b>${top.n}</b>, with ${second.n} as the alternative. ${top.n} scores ${top.score.toFixed(2)} against ${second.score.toFixed(2)}, driven mostly by ${why.join(" and ")}.</p>
+ <p><b>Evidence.</b> ${top.n} has ${top.fp.toLocaleString("en-GB")} FP students, ${top.priv.toFixed(1)}% of them in private centres, population growth of ${top.grow.toFixed(1)}% in a year and ${top.nur.toFixed(2)} nurses per 1,000 inhabitants.</p>
+ <p><b>How robust it is.</b> ${flips.length===0?`Moving any single weight 10 points up or down does not change the first choice.`:`The first choice changes if ${flips.map(f=>`the weight on ${EWS[f.k]} moves 10 points (${f.up!==top.n?f.up+" if it goes up":""}${f.up!==top.n&&f.down!==top.n?", ":""}${f.down!==top.n?f.down+" if it goes down":""})`).join("; ")}. Agree those weights before the decision, not after.`}</p>
+ <p><b>Before deciding.</b> Check the regional rules for authorising a new private FP centre, the cost of a campus in the shortlisted cities, and the local hospitals that would take students on placement. None of those is in the public data above.</p>
+ <p><b>Decisions requested.</b> Agree the weights. Approve a two-week check of the top two regions on authorisation, premises and placements.</p>`;
+}
+function setCo(co){
+ document.querySelectorAll(".cosel button").forEach(b=>b.classList.toggle("on",b.dataset.co===co));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("hide",(b.dataset.co||"meridian")!==co));
+ $("#navStrat").classList.toggle("hide",co!=="meridian");
+ $("#coSub").textContent=co==="halcyon"?"How a Chief of Staff supports the CEO of Halcyon Health Education, a fictional group of health and sport schools":"How a Chief of Staff runs a CEO's agenda, shown on Meridian Health Access, a fictional health company";
+}
 function renderOverview(){
  $("#mapRows").innerHTML=MAP.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td><a data-go="${m[2]}">${m[3]} →</a></td></tr>`).join("");
  document.querySelectorAll("#mapRows a").forEach(a=>a.onclick=()=>go2(a.dataset.go));
@@ -649,10 +751,12 @@ function renderAdditions(){
 }
 function init(){
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));$("#"+b.dataset.t).classList.remove("hide")}));
- const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};
+ const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b){setCo(b.dataset.co||"meridian");b.click();}};
  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
  [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
- renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAcq();renderAdditions();renderOverview();
+ renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAcq();renderSchools();renderExpand();renderAdditions();renderOverview();
+ document.querySelectorAll(".cosel button").forEach(b=>b.onclick=()=>{setCo(b.dataset.co);document.querySelector(`#nav button:not(.hide)`).click();history.replaceState(null,"","#"+document.querySelector(`#nav button.on`).dataset.t)});
+ setCo("meridian");
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>$("#answer").classList.toggle("hide",!STRAT.includes(b.dataset.t))));
  go();window.addEventListener("hashchange",go);
 }
