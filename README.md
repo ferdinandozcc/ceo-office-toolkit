@@ -20,6 +20,17 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 | Strategic projects | A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. The hiring plan is tied to objectives. | [Research agenda to Execution](https://ferdinandozcc.github.io/ceo-office-toolkit/#agenda) |
 | Communication | A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm), [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 
+## A second company: an education group
+
+The same office runs a second fictional company, **Halcyon Health Education**, a group of four health and sport schools. Use the company selector at the top of the [live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/#schools).
+
+| Tab | What it answers |
+|---|---|
+| [Schools](https://ferdinandozcc.github.io/ceo-office-toolkit/#schools) | Which schools make money, where each enrolment funnel leaks against the group, what a price change does to students and contribution, and which synergies across schools are already running. |
+| [Where to open next](https://ferdinandozcc.github.io/ceo-office-toolkit/#expand) | Spain's 17 regions scored on public data (FP students and private share from the Ministry of Education, population growth and nurses per head from INE) with adjustable weights. A memo recommends a region, says which weight would change the answer, and lists what to check before deciding. |
+
+The school figures are invented. The regional data is real and cited on the page.
+
 ## If you have five minutes
 
 1. Open the [Overview](https://ferdinandozcc.github.io/ceo-office-toolkit/) for the week at a glance.
