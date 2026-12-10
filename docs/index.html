@@ -86,6 +86,7 @@ footer a,.small a{color:var(--blue)}
   <button data-t="exec">5 Execution</button>
   <button data-t="sources">Sources</button>
   <button data-t="schools" data-co="halcyon">Schools</button>
+  <button data-t="review" data-co="halcyon">Portfolio review</button>
   <button data-t="expand" data-co="halcyon">Where to open next</button>
  </nav>
 </div></header>
@@ -181,6 +182,14 @@ footer a,.small a{color:var(--blue)}
  <div class="card"><h2>Price change, one programme at a time</h2><p class="lead">The response of demand to price is an assumption to replace with the group's own data from past price changes. Here a 1% higher price loses the share of starts set below.</p>
   <div class="ctrl" id="priceCtrl"></div><div id="priceOut"></div></div>
  <div class="card"><h2>Synergies across schools</h2><p class="lead">What the group saves or gains by running some functions once instead of four times.</p><div id="schSyn"></div></div>
+</section>
+
+<section id="review" class="hide">
+ <div class="note">Each school has its own director, and the corporate centre runs admissions, marketing and finance for all of them. Once a month the general manager spends an hour with each director. This tab prepares that hour from the same numbers for every school, so the time goes to what the director needs rather than to finding the problem. Every figure is invented.</div>
+ <div class="card"><h2>The portfolio against plan</h2><p class="lead">Six measures, the same for every school. Green is at or above plan, amber is close to it, red needs a conversation.</p><div id="rvGrid"></div></div>
+ <div class="card"><h2>Preparing the monthly review</h2><p class="lead">Choose a school. The page opens with what went well, turns each red or amber measure into a question for the director, checks last month's commitments and lists what the school needs from the corporate centre.</p>
+  <div id="rvPick" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div><div id="rvPrep" class="brief"></div></div>
+ <div class="card"><h2>What a student is worth to the group</h2><p class="lead">A student who finishes one programme and comes back for another is worth more than the first fee. This counts how often that happens and what it adds, by the school where the student first enrolled.</p><div id="rvLtv"></div><div id="rvCohort" style="margin-top:14px"></div></div>
 </section>
 
 <section id="expand" class="hide">
@@ -714,6 +723,63 @@ function renderExpandTbl(){
  <p><b>Before deciding.</b> Check the regional rules for authorising a new private FP centre, the cost of a campus in the shortlisted cities, and the local hospitals that would take students on placement. None of those is in the public data above.</p>
  <p><b>Decisions requested.</b> Agree the weights. Approve a two-week check of the top two regions on authorisation, premises and placements.</p>`;
 }
+// ---------------- Portfolio review (Halcyon, fictional) ----------------
+const RV={
+ fp:{dir:"Lucía Romero",leadsPlan:10500,startsPlan:1150,ret:91,retPlan:90,mPlan:42,emp:78,empPlan:80,nps:41,npsPlan:45,
+  com:[{t:"Second intake for the nursing care programme approved by the region",due:"2026-11-15",done:true},{t:"Placement agreement with a third hospital in the south of the city",due:"2026-11-30",done:false},{t:"Shorter application form live on the website",due:"2026-12-20",done:false}],
+  ask:[{t:"Two more admissions advisers for the January campaign",who:"Admissions"},{t:"A channel report that splits leads by programme, not only by school",who:"Marketing"}]},
+ fis:{dir:"Javier Ortega",leadsPlan:2500,startsPlan:420,ret:95,retPlan:94,mPlan:45,emp:92,empPlan:90,nps:58,npsPlan:50,
+  com:[{t:"Interview slots offered within five days of an application",due:"2026-11-10",done:true},{t:"Scholarship policy for second-year students reviewed",due:"2026-11-25",done:false}],
+  ask:[{t:"Faster decisions on scholarships, so offers do not wait three weeks",who:"Finance"}]},
+ pg:{dir:"Elena Navarro",leadsPlan:7000,startsPlan:520,ret:84,retPlan:88,mPlan:60,emp:85,empPlan:85,nps:32,npsPlan:40,
+  com:[{t:"Tutor response time on the platform under 48 hours",due:"2026-11-20",done:false},{t:"Exit interviews with every student who dropped out this term",due:"2026-11-30",done:true}],
+  ask:[{t:"Lead scoring, so advisers call the most likely students first",who:"Admissions"},{t:"Platform fix for the assignment uploads students complain about",who:"Technology"}]},
+ dep:{dir:"Marcos Gil",leadsPlan:4000,startsPlan:280,ret:82,retPlan:86,mPlan:25,emp:70,empPlan:72,nps:44,npsPlan:40,
+  com:[{t:"Proposal to merge two short courses with low enrolment",due:"2026-11-28",done:false}],
+  ask:[{t:"A pricing review of the short courses with the finance team",who:"Finance"},{t:"Sports club partners for placements, shared with the FP school",who:"Corporate development"}]}
+};
+const RVK=[
+ {k:"leads",l:"Leads",cnt:true},{k:"starts",l:"Students starting",cnt:true},{k:"ret",l:"Retention after the first term",u:"%"},
+ {k:"m",l:"Contribution margin",u:"%"},{k:"emp",l:"In work six months after finishing",u:"%"},{k:"nps",l:"Student satisfaction (NPS)",u:""}
+];
+let rvSel=null;
+function rvVals(x){const r=RV[x.id],m=schPL(x).mp;return {leads:[x.leads,r.leadsPlan],starts:[x.starts,r.startsPlan],ret:[r.ret,r.retPlan],m:[m,r.mPlan],emp:[r.emp,r.empPlan],nps:[r.nps,r.npsPlan]}}
+function rvStat(d,v,p){if(d.cnt){const q=v/p;return q>=1?"g":q>=0.97?"a":"r"}const g=v-p;return g>=0?"g":g>=-3?"a":"r"}
+function rvFmt(d,v){return d.cnt?Math.round(v).toLocaleString("en-GB"):(d.u==="%"?v.toFixed(0)+"%":v.toFixed(0))}
+function rvGap(d,v,p){return d.cnt?((v/p-1)*100):(v-p)}
+const RVQ={
+ leads:(v,p)=>`Leads are ${Math.abs((v/p-1)*100).toFixed(0)}% below plan. Which channel fell short, and should the corporate marketing team move budget this month?`,
+ starts:(v,p)=>`${Math.round(p-v)} fewer students started than planned. At which step of the funnel did they drop, and what would bring them back for the next intake?`,
+ ret:(v,p)=>`Retention is ${(p-v).toFixed(0)} points below plan. Which programmes lose students after the first term, and what support would keep them?`,
+ m:(v,p)=>`Margin is ${(p-v).toFixed(0)} points below plan. Is it price, cost per student or marketing, and which of those can the school change itself?`,
+ emp:(v,p)=>`Employment after six months is ${(p-v).toFixed(0)} points below plan. Which placement partners could take more students, and can the centre help open new ones?`,
+ nps:(v,p)=>`Student satisfaction is ${(p-v).toFixed(0)} points below plan. What are students saying, and which single fix does the school want to make first?`
+};
+const PILL={g:"p-green",a:"p-amber",r:"p-red"},PLAB={g:"On plan",a:"Close",r:"Below"};
+function renderReview(){
+ const rows=SCH.map(x=>{const v=rvVals(x);const st=RVK.map(d=>rvStat(d,...v[d.k]));return {x,v,st,red:st.filter(s=>s==="r").length,amb:st.filter(s=>s==="a").length}});
+ if(!rvSel)rvSel=rows.slice().sort((a,b)=>b.red-a.red||b.amb-a.amb)[0].x.id;
+ $("#rvGrid").innerHTML=`<table><thead><tr><th>School and director</th>${RVK.map(d=>`<th>${d.l}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.x.n}</b><div class="small">${RV[r.x.id].dir}</div></td>${RVK.map((d,i)=>{const [v,p]=r.v[d.k];return `<td><span class="pill ${PILL[r.st[i]]}">${rvFmt(d,v)}</span><div class="small">plan ${rvFmt(d,p)}</div></td>`}).join("")}</tr>`).join("")}</tbody></table>
+ <p class="small" style="margin-top:8px">${rows.reduce((a,r)=>a+r.red,0)} measures are below plan across the portfolio. ${(()=>{const z=rows.filter(r=>r.red===0);return z.length?z.map(r=>r.x.n).join(" and ")+(z.length===1?" has":" have")+" none.":"Every school has at least one, so every review this month has something to solve."})()}</p>`;
+ $("#rvPick").innerHTML=rows.map(r=>`<button class="pill ${r.x.id===rvSel?"p-blue":"p-grey"}" style="cursor:pointer;border:0" data-s="${r.x.id}">${r.x.n} · ${r.red} red</button>`).join("");
+ document.querySelectorAll("#rvPick button").forEach(b=>b.onclick=()=>{rvSel=b.dataset.s;renderReview()});
+ const r=rows.find(z=>z.x.id===rvSel),R=RV[rvSel];
+ const best=RVK.map((d,i)=>({d,i,g:rvGap(d,...r.v[d.k])/(d.cnt?1:1)})).filter(z=>r.st[z.i]==="g").sort((a,b)=>b.g-a.g)[0];
+ const issues=RVK.map((d,i)=>({d,i})).filter(z=>r.st[z.i]!=="g").sort((a,b)=>(r.st[a.i]==="r"?0:1)-(r.st[b.i]==="r"?0:1));
+ const com=R.com.map(c=>({...c,st:c.done?"Done":(new Date(c.due)<NOW?"Overdue":"Open")}));
+ $("#rvPrep").innerHTML=`<p><b>Review with ${R.dir}, ${r.x.n}.</b> One hour. ${r.red} ${r.red===1?"measure":"measures"} below plan and ${r.amb} close to it.</p>
+ ${best?`<p><b>Start with what went well.</b> ${best.d.l} is at ${rvFmt(best.d,r.v[best.d.k][0])} against a plan of ${rvFmt(best.d,r.v[best.d.k][1])}. Ask what the team did to get there, because it may work in another school too.</p>`:""}
+ <p><b>Questions for the director</b></p><ol>${issues.map(z=>`<li>${RVQ[z.d.k](...r.v[z.d.k])} <span class="pill ${PILL[r.st[z.i]]}">${PLAB[r.st[z.i]]}</span></li>`).join("")||"<li>Nothing is below plan. Use the hour for next year's plan.</li>"}</ol>
+ <p><b>Last month's commitments</b></p><table><tbody>${com.map(c=>`<tr><td>${c.t}</td><td class="small">due ${c.due}</td><td><span class="pill ${c.st==="Done"?"p-green":c.st==="Overdue"?"p-red":"p-grey"}">${c.st}</span></td></tr>`).join("")}</tbody></table>
+ <p style="margin-top:10px"><b>What the school needs from the corporate centre</b></p><table><tbody>${R.ask.map(a=>`<tr><td>${a.t}</td><td class="small">${a.who}</td></tr>`).join("")}</tbody></table>
+ <p class="small" style="margin-top:10px">After the meeting, the new commitments go into this list with an owner and a date, and the centre's answers are reported back to the director within a week.</p>`;
+ const LT=[{id:"fp",yrs:2,back:14,next:8000},{id:"fis",yrs:4,back:22,next:5200},{id:"pg",yrs:1,back:9,next:1500},{id:"dep",yrs:2,back:11,next:6000}].map(l=>{const x=SCH.find(s=>s.id===l.id),first=x.price*l.yrs,add=l.back/100*l.next;return {...l,n:x.n,first,add,life:first+add}});
+ $("#rvLtv").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>First enrolled at</th><th class="n">First programme</th><th class="n">Come back in 3 years</th><th class="n">Next programme</th><th class="n">Revenue per student</th><th class="n">Added</th></tr></thead><tbody>${LT.map(l=>`<tr><td><b>${l.n}</b></td><td class="n">${eurH(l.first)}</td><td class="n">${l.back}%</td><td class="n">${eurH(l.next)}</td><td class="n"><b>${eurH(l.life)}</b></td><td class="n">+${(l.add/l.first*100).toFixed(0)}%</td></tr>`).join("")}</tbody></table></div><p class="small" style="margin-top:6px">Revenue per student is the first programme plus the share who come back times the average next programme. It is revenue, not margin.</p>`;
+ const CO=[{y:"2022",g:820,r:[6,10,14]},{y:"2023",g:900,r:[8,13,null]},{y:"2024",g:1010,r:[9,null,null]}];
+ const fpL=LT.find(l=>l.id==="fp"),last=CO[CO.length-1],pt=last.g*0.01*fpL.next;
+ $("#rvCohort").innerHTML=`<p class="small"><b>Graduates of the FP school who come back, by year of graduation</b></p><table><thead><tr><th>Graduated in</th><th class="n">Graduates</th><th class="n">Within one year</th><th class="n">Within two years</th><th class="n">Within three years</th></tr></thead><tbody>${CO.map(c=>`<tr><td>${c.y}</td><td class="n">${c.g.toLocaleString("en-GB")}</td>${c.r.map(v=>`<td class="n">${v==null?'<span class="small">not yet</span>':v+"%"}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ <p class="small" style="margin-top:6px">Each cohort comes back faster in its first year, from ${CO[0].r[0]}% to ${last.r[0]}%. One more point of return on the ${last.g.toLocaleString("en-GB")} graduates of ${last.y} is worth about ${eurH(pt)} in revenue, which is why the offer to graduates sits in the synergies of the Schools tab.</p>`;
+}
 function setCo(co){
  document.querySelectorAll(".cosel button").forEach(b=>b.classList.toggle("on",b.dataset.co===co));
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("hide",(b.dataset.co||"meridian")!==co));
@@ -754,7 +820,7 @@ function init(){
  const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b){setCo(b.dataset.co||"meridian");b.click();}};
  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
  [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
- renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAcq();renderSchools();renderExpand();renderAdditions();renderOverview();
+ renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAcq();renderSchools();renderExpand();renderReview();renderAdditions();renderOverview();
  document.querySelectorAll(".cosel button").forEach(b=>b.onclick=()=>{setCo(b.dataset.co);document.querySelector(`#nav button:not(.hide)`).click();history.replaceState(null,"","#"+document.querySelector(`#nav button.on`).dataset.t)});
  setCo("meridian");
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>$("#answer").classList.toggle("hide",!STRAT.includes(b.dataset.t))));
