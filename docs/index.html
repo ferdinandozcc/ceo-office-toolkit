@@ -74,6 +74,7 @@ footer a,.small a{color:var(--blue)}
   <button data-t="rhythm">Company rhythm</button>
   <button data-t="prep">Meeting prep</button>
   <button data-t="investors">Investors</button>
+  <button data-t="opps">Opportunities</button>
   <span class="navsep">Strategic project</span>
   <button data-t="agenda">1 Research agenda</button>
   <button data-t="sizing">2 Market sizing</button>
@@ -155,6 +156,17 @@ footer a,.small a{color:var(--blue)}
  </div>
 </section>
 
+
+<section id="opps" class="hide">
+ <div class="note">Every new call, tender or partnership goes through the same four steps before it takes anyone's time. Check the requirements against what we have today, size the most the rules allow us to ask for, decide go or no-go with a rule agreed in advance, and hand the winners to Operations with owners and dates. The opportunities and their rules are fictional.</div>
+ <div class="card"><h2>Opportunity pipeline</h2><p class="lead">Sorted by expected value per day of effort. Expected value is the maximum we can request times the probability of winning.</p><div id="oppPipe"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>Why we are not in some programmes</h2><p class="lead">What each opportunity requires that we do not have today, what it costs to close and whether we can close it before the deadline.</p><div id="oppGaps"></div></div>
+  <div class="card"><h2>Ask for the maximum the rules allow</h2><p class="lead">Pick an opportunity. The maximum request comes from the rules, not from our first draft.</p><div class="seg" id="oppSeg"></div><div id="oppMax"></div></div>
+ </div>
+ <div class="card"><h2>Go or no-go</h2><p class="lead" id="oppRule"></p><div id="oppGo"></div></div>
+ <div class="card"><h2>Handover to Operations</h2><p class="lead">Each go becomes a plan with owners and dates, so Operations runs it day to day and the CEO office only steps in to unblock.</p><div id="oppHand"></div></div>
+</section>
 
 <section id="rhythm" class="hide">
  <div class="note">One cadence for the whole company. Weekly priorities set the focus, the monthly review checks the numbers, and quarterly objectives set the direction. Every decision becomes a commitment with an owner and a date, and the register flags anything that has neither.</div>
@@ -496,6 +508,7 @@ const MAP=[
  ["Run the company rhythm","Weekly priorities, a monthly review and quarterly objectives. Every decision and commitment tracked to completion with an owner and a date.","rhythm","Company rhythm"],
  ["Multiply the CEO's time","A one-page brief before each meeting that matters, follow-ups after it, and a check on every request for the CEO's time.","prep","Meeting prep"],
  ["Fundraising and investors","The pipeline and its next steps, the metrics every update is built from, the data room, due diligence requests, the board pack and grants.","investors","Investors"],
+ ["New opportunities and calls","Check each call or tender against what we have today, find what is missing and what it costs to close, ask for the maximum the rules allow, and hand the winners to Operations.","opps","Opportunities"],
  ["Strategic projects","A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. Hiring plans tied to objectives.","agenda","Strategic project, tabs 1 to 5"],
  ["Communication","A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls.","rhythm","Company rhythm and Investors"]
 ];
@@ -525,6 +538,7 @@ function renderOverview(){
  <li><b>${over.length} commitments overdue</b> and ${untracked.length} without an owner or a date. They go first in the next weekly meeting.</li>
  <li><b>${MTG.length+1} meetings to prepare</b> this week, each with a one-page brief.</li>
  <li><b>${staleInv.length} investor conversations</b> have no next step or have gone quiet for three weeks.</li>
+ <li><b>${oppDecide().filter(o=>o.go).length} of ${OPP.length} opportunities are a go</b>, and ${oppDecide().filter(o=>o.go&&o.draft<o.max).length} draft requests are below what the rules allow.</li>
  <li><b>${DD.filter(d=>d.s!=="Done").length} due diligence requests</b> from Fund C are still open.</li>
  <li><b>${c.fac} facilities</b> ordered in November, and cash covers <b>${runway(c)} months</b>.</li></ul>`;
 }
@@ -546,7 +560,7 @@ function init(){
  const go=()=>{const h=location.hash.slice(1);const b=document.querySelector(`#nav button[data-t="${h}"]`);if(b)b.click();};
  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");Object.assign(A,SCEN[b.dataset.s]);refresh();}));
  [["aMed","med"],["aAddr","addr"],["aFac","fac"],["aOrd","ord"],["aCap","cap"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{A[k]=+e.target.value;document.querySelectorAll("#scen button").forEach(x=>x.classList.remove("on"));refresh();}));
- renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderAdditions();renderOverview();
+ renderAgenda();renderWeights();refresh();renderOps();renderRhythm();renderInvestors();renderPrep();renderOpps();renderAdditions();renderOverview();
  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>$("#answer").classList.toggle("hide",!STRAT.includes(b.dataset.t))));
  go();window.addEventListener("hashchange",go);
 }
@@ -593,6 +607,78 @@ function renderExec(){
  const rag=s=>{const q=s.v/s.t;return q>=0.95?["On target","p-green"]:q>=0.85?["Watch","p-amber"]:["Off target","p-red"]};
  $("#score").innerHTML=`<table><thead><tr><th>Measure</th><th class="n">Actual</th><th class="n">Target</th><th class="n">Against target</th><th>Status</th></tr></thead><tbody>${S.map(s=>{const g=rag(s);return `<tr><td>${s.k}</td><td class="n">${s.f(s.v)}</td><td class="n">${s.f(s.t)}</td><td class="n">${Math.round(s.v/s.t*100)}%</td><td><span class="pill ${g[1]}">${g[0]}</span></td></tr>`}).join("")}</tbody></table>
  <p class="small" style="margin:10px 0 0">Fictional figures. ${S.filter(s=>rag(s)[0]!=="On target").length} of ${S.length} measures need attention; ${S.filter(s=>rag(s)[0]==="Off target").map(s=>s.k.toLowerCase()).join(" and ")||"none"} ${S.filter(s=>rag(s)[0]==="Off target").length===1?"is":"are"} off target.</p>`;
+}
+
+// ---------------- Opportunities ----------------
+const CAP={
+ entity:{n:"Registered local entity in Kenya",have:1,cost:0,days:0,o:"Operations"},
+ track:{n:"Pilot results with at least 100 facilities",have:1,cost:0,days:0,o:"Commercial"},
+ cofund:{n:"20% co-funding available in cash",have:1,cost:0,days:0,o:"Finance"},
+ quality:{n:"Quality management certificate",have:1,cost:0,days:0,o:"Operations"},
+ accounts:{n:"Two years of audited accounts",have:0.5,cost:8000,days:30,o:"Finance"},
+ dpa:{n:"Data protection impact assessment",have:0,cost:6000,days:21,o:"CEO office"},
+ partner:{n:"Agreement with an accredited training provider",have:0,cost:3000,days:28,o:"Partnerships"},
+ tender:{n:"Registered as a public supplier",have:0,cost:2000,days:45,o:"Operations"},
+ iso:{n:"ISO 27001 certification",have:0,cost:45000,days:180,o:"Product"}
+};
+const OPP=[
+ {k:"o1",n:"Regional health access fund, round 4",type:"Grant",by:"Fictional foundation",dl:"2027-01-20",req:["entity","track","cofund","dpa"],ul:"facilities reached",one:"facility",u:150,rate:1800,cap:300000,share:80,draft:180000,p:35,eff:12},
+ {k:"o2",n:"Pharmacy staff training, joint bid with a training provider",type:"Partnership",by:"Fictional development agency",dl:"2027-02-15",req:["entity","partner","dpa"],ul:"staff trained",one:"person trained",u:600,rate:250,cap:200000,share:100,draft:150000,p:50,eff:15},
+ {k:"o3",n:"Ministry tender, pooled procurement for district facilities",type:"Public tender",by:"Fictional ministry of health",dl:"2026-12-22",req:["entity","tender","quality","accounts"],ul:"facilities supplied",one:"facility",u:120,rate:4500,cap:600000,share:100,draft:540000,p:20,eff:25},
+ {k:"o4",n:"Digital health innovation call",type:"Grant",by:"Fictional innovation agency",dl:"2027-03-31",req:["entity","iso","dpa","accounts"],ul:"facilities on the platform",one:"facility",u:200,rate:900,cap:250000,share:70,draft:120000,p:30,eff:18},
+ {k:"o5",n:"Blended finance for medicine supply chains",type:"Loan and grant",by:"Fictional development bank",dl:"2027-04-30",req:["entity","accounts","track","cofund"],ul:"facilities financed",one:"facility",u:300,rate:1200,cap:500000,share:60,draft:216000,p:25,eff:30}
+];
+const RULE={buffer:10,minPerDay:3000,capacity:40,agreed:"18 November 2026 by the leadership team"};
+const lc=t=>/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+const days=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
+function oppCalc(o){
+ const toDl=days(o.dl,NOW);
+ const gaps=o.req.filter(r=>CAP[r].have<1).map(r=>({...CAP[r],k:r,left:Math.round(CAP[r].days*(1-CAP[r].have))}));
+ const closeDays=gaps.reduce((a,g)=>Math.max(a,g.left),0);
+ const eligible=closeDays<=toDl-RULE.buffer;
+ const max=Math.min(o.cap,o.u*o.rate*o.share/100);
+ const unitsForCap=Math.ceil(o.cap/(o.rate*o.share/100));
+ const ev=max*o.p/100;
+ return {...o,toDl,gaps,closeDays,eligible,max,unitsForCap,ev,perDay:ev/o.eff,gapCost:gaps.reduce((a,g)=>a+g.cost*(1-g.have),0)};
+}
+function oppDecide(){
+ const R=OPP.map(oppCalc).sort((a,b)=>b.perDay-a.perDay);
+ let used=0;
+ R.forEach(o=>{
+  if(!o.eligible){o.go=false;o.why=`Cannot close ${o.gaps.filter(g=>g.left>o.toDl-RULE.buffer).map(g=>lc(g.n)).join(" and ")} before the deadline`;return;}
+  if(o.perDay<RULE.minPerDay){o.go=false;o.why=`Expected value of ${eur(o.perDay)} per day of effort, below the ${eur(RULE.minPerDay)} bar`;return;}
+  if(used+o.eff>RULE.capacity){o.go=false;o.why=`No team capacity left before the deadline (${used} of ${RULE.capacity} days already committed)`;return;}
+  used+=o.eff;o.go=true;o.why=`Eligible in time, ${eur(o.perDay)} per day of effort, fits capacity`;
+ });
+ R.used=used;return R;
+}
+let curOpp="o1";
+function renderOpps(){
+ const R=oppDecide();
+ $("#oppPipe").innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Opportunity</th><th>Type</th><th>Deadline</th><th class="n">Max request</th><th class="n">Win chance</th><th class="n">Effort</th><th class="n">Value per day</th><th>Decision</th></tr></thead><tbody>${R.map(o=>`<tr><td><b>${o.n}</b><div class="small">${o.by}</div></td><td class="small">${o.type}</td><td class="small" style="white-space:nowrap">${o.dl}<div>${o.toDl} days</div></td><td class="n">${eur(o.max)}</td><td class="n">${o.p}%</td><td class="n">${o.eff} days</td><td class="n"><b>${eur(o.perDay)}</b></td><td><span class="pill ${o.go?"p-green":"p-grey"}">${o.go?"Go":"No-go"}</span></td></tr>`).join("")}</tbody></table></div>`;
+ $("#oppGaps").innerHTML=R.filter(o=>o.gaps.length).map(o=>`<h3>${o.n}</h3><table><tbody>${o.gaps.map(g=>{const ok=g.left<=o.toDl-RULE.buffer;return `<tr><td>${g.n}<div class="small">${g.o} · ${g.have?"in progress":"missing"}</div></td><td class="n small">${eur(g.cost*(1-g.have))}</td><td class="n small">${g.left} days</td><td><span class="pill ${ok?"p-green":"p-red"}">${ok?"Closable in time":"Too late this round"}</span></td></tr>`}).join("")}</tbody></table>`).join("")+`<p class="small" style="margin-top:10px">The data protection assessment appears in three opportunities and is also missing from the data room. Closing it once, for ${eur(CAP.dpa.cost)}, unlocks all three.</p>`;
+ $("#oppSeg").innerHTML=R.map(o=>`<button data-k="${o.k}" class="${o.k===curOpp?"on":""}">${o.n.split(",")[0].split(" ").slice(0,3).join(" ")}</button>`).join("");
+ document.querySelectorAll("#oppSeg button").forEach(b=>b.onclick=()=>{curOpp=b.dataset.k;renderOpps();});
+ const o=R.find(x=>x.k===curOpp);const capped=o.max>=o.cap;
+ $("#oppMax").innerHTML=`<table><tbody>
+ <tr><td>Rate the rules pay per unit</td><td class="n">${eur(o.rate)} per ${o.one}</td></tr>
+ <tr><td>Units in our plan</td><td class="n">${o.u} ${o.ul}</td></tr>
+ <tr><td>Share the funder covers</td><td class="n">${o.share}%</td></tr>
+ <tr><td>Cap in the rules</td><td class="n">${eur(o.cap)}</td></tr>
+ <tr><td><b>Maximum we can request</b></td><td class="n"><b>${eur(o.max)}</b></td></tr>
+ <tr><td>Our first draft</td><td class="n">${eur(o.draft)}</td></tr></tbody></table>
+ <p class="small" style="margin-top:8px">${o.draft<o.max?`<span class="pill p-amber">Below the maximum</span> The draft leaves ${eur(o.max-o.draft)} on the table. Raise the request to ${eur(o.max)}.`:`<span class="pill p-green">At the maximum</span> The draft already asks for everything the plan supports.`} ${capped?"The plan already reaches the cap.":`The rules would fund up to ${o.unitsForCap} ${o.ul}; growing the plan from ${o.u} to ${o.unitsForCap} takes the request to the cap of ${eur(o.cap)}, if Operations can deliver it.`}</p>`;
+ $("#oppRule").innerHTML=`The rule was agreed on ${RULE.agreed}, before any opportunity was scored. Go when we can close every gap at least ${RULE.buffer} days before the deadline, the expected value is at least ${eur(RULE.minPerDay)} per day of effort, and the team has capacity. The CEO office has ${RULE.capacity} days for applications before the end of April.`;
+ $("#oppGo").innerHTML=`<table><thead><tr><th>Opportunity</th><th>Decision</th><th>Why</th></tr></thead><tbody>${R.map(o=>`<tr><td>${o.n}</td><td><span class="pill ${o.go?"p-green":"p-grey"}">${o.go?"Go":"No-go"}</span></td><td class="small">${o.why}</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:8px">${R.filter(o=>o.go).length} go, using ${R.used} of ${RULE.capacity} days. Expected value of the go list ${eur(R.filter(o=>o.go).reduce((a,o)=>a+o.ev,0))}. A no-go is recorded with its reason, so next round starts from the gap, not from zero.</p>`;
+ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+ $("#oppHand").innerHTML=R.filter(o=>o.go).map(o=>{const T=[
+   ...o.gaps.map(g=>[`Close the gap: ${lc(g.n)}`,g.o,add(NOW.toISOString().slice(0,10),g.left)]),
+   ["Draft the narrative and the budget at the maximum request","CEO office",add(o.dl,-10)],
+   ["Internal review and sign-off","CEO",add(o.dl,-5)],
+   ["Submit","CEO office",o.dl],
+   ["If awarded, kick-off with Operations and set the delivery plan","Operations","Award + 14 days"],
+   ["If awarded, first progress review in the monthly business review","CEO office","Award + 30 days"]];
+  return `<h3>${o.n} · ${eur(o.max)}</h3><table><thead><tr><th>Task</th><th>Owner</th><th>Due</th></tr></thead><tbody>${T.map(t=>`<tr><td>${t[0]}</td><td class="small">${t[1]}</td><td class="small" style="white-space:nowrap">${t[2]}</td></tr>`).join("")}</tbody></table>`}).join("")+`<p class="small" style="margin-top:8px">Every task goes into the commitments register with its owner and date.</p>`;
 }
 function refresh(){renderExec();renderSizing();renderCountries();renderMemo();renderAnswer();renderBrief();}
 init();
