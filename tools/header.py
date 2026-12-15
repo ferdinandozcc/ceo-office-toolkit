@@ -16,11 +16,11 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 INK = (19, 35, 58)
 PAGE = 'docs/index.html'
 STEPS = [
-    ('How a CEO office runs the week', []),
-    ('Read the decision paper', [('click', '.fz-step >> nth=0')]),
-    ('Try sending an update with a wrong number', [('click', '.fz-step >> nth=1')]),
-    ("Prepare a school director's review", [('click', '.fz-step >> nth=2')]),
-    ('Follow an acquisition against its plan', [('click', '.fz-step >> nth=3')]),
+    ('A group of schools: which make money, and where each funnel leaks', [('click', 'button[data-co=halcyon]')]),
+    ('The monthly hour with each school director', [('click', 'button[data-t=review]')]),
+    ('Where to open the next centre, on public data', [('click', 'button[data-t=expand]')]),
+    ('Each acquisition against its 100-day plan', [('click', 'button[data-co=meridian]'), ('click', 'nav >> text=Acquisitions')]),
+    ('An investor update blocked for a number not in the data', [('click', '.fz-step >> nth=1')]),
 ]
 TO_TOP = "s => { document.querySelector(s).scrollIntoView({block: 'start'}); window.scrollBy(0, -16); }"
 
