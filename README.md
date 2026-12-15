@@ -1,4 +1,4 @@
-![CEO Office toolkit: what the CEO office does, and the week at a glance](docs/hero-en.png)
+<a href="https://ferdinandozcc.github.io/ceo-office-toolkit/"><img src="docs/header.gif" alt="A short tour: the decision paper, an update blocked for a wrong number, a meeting brief and an acquisition against its plan" width="100%"></a>
 
 # CEO Office toolkit
 
