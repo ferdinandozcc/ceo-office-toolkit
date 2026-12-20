@@ -99,7 +99,7 @@ The question of the quarter is where to launch first. The answer the toolkit rea
 
 ## Run it
 
-It is a single static HTML file with no build step and no dependencies. Open `docs/index.html` in a browser, or serve the `docs/` folder with GitHub Pages.
+It is a single static HTML file with no build step and no dependencies. Open `docs/index.html` in a browser, or serve the `docs/` folder with GitHub Pages. CI runs `python tools/check_page.py`, which fails if a file the page points at is missing, if the link preview is missing, if an inline script doesn't parse or if the page stops saying its data is fictional.
 
 ---
 
