@@ -20,7 +20,9 @@ Try it in the demo. Open [Investors](https://ferdinandozcc.github.io/ceo-office-
 
 ## Try it
 
-It is a single static HTML file with no build step and no dependencies. Open `docs/index.html` in a browser, or serve the `docs/` folder with GitHub Pages. CI runs `python tools/check_page.py`, which fails if a file the page points at is missing, if the link preview is missing, if an inline script doesn't parse or if the page stops saying its data is fictional. The images in this file are drawn by `tools/readme_art.py`, with a check in CI.
+Open `docs/index.html` in a browser. It is a single static HTML file with no build step and no dependencies.
+
+CI checks the page with `python tools/check_page.py` and the images in this file with `python tools/readme_art.py --check`.
 
 Meridian Health Access and Halcyon Health Education do not exist, and every company and school figure is invented. The country and regional data is real and cited on the page.
 
