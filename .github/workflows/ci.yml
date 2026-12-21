@@ -13,3 +13,5 @@ jobs:
         with: { python-version: "3.12" }
       - name: The page's files, link preview, scripts and fictional-data notice
         run: python tools/check_page.py
+      - name: README images match the code
+        run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check

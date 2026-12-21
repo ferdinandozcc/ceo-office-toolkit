@@ -1,12 +1,34 @@
-<a href="https://ferdinandozcc.github.io/ceo-office-toolkit/"><img src="docs/header.gif" alt="A short tour: the decision paper, an update blocked for a wrong number, a meeting brief and an acquisition against its plan" width="100%"></a>
-
 # CEO Office toolkit
 
-How a Chief of Staff runs a CEO's agenda, shown working on two fictional companies. One is a health distribution company, the other a group of health and sport schools. Switch between them at the top of the page.
+<a href="https://ferdinandozcc.github.io/ceo-office-toolkit/"><img src="docs/header.gif" alt="A short tour: the decision paper, an update blocked for a wrong number, a meeting brief and an acquisition against its plan" width="100%"></a>
 
-**[Live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/)** · no install, works on a phone
+How a Chief of Staff runs a CEO's agenda, shown working on two fictional companies. The CEO leads the company. The Chief of Staff makes the agenda happen and closes every loop after the meeting ends.
 
-## What this CEO office does
+**[▶ Open the live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/)** · no install, works on a phone · switch between the two companies at the top of the page
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/scorecard-dark.svg"><img src="docs/readme/scorecard-light.svg" alt="2 fictional companies, one CEO office, a health distributor and a group of 4 schools. 7 countries scored for the launch, on public data, with weights leadership can change. 2 acquired companies on a 100-day plan, 5 synergy lines against the deal case. 5 tenders and grants, go or no-go, by a rule agreed before anything is scored." width="100%"></picture>
+
+## How it works
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg"><img src="docs/readme/flow-light.svg" alt="How a question becomes a decision that gets done. A question (where to launch, what to buy, which call to answer), Evidence (every figure tagged as evidence or assumption), A rule set first (go or no-go is agreed before the scoring), One page (a recommendation, what would change it, what to decide), Owners and dates (every decision is tracked until it closes)." width="100%"></picture>
+
+Try it in the demo. Open [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors), change a number in the monthly update and press *Check before sending*. The update is blocked because the number is not in the metrics.
+
+## Use it for your company
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/adapt-dark.svg"><img src="docs/readme/adapt-light.svg" alt="Your rhythm. Weekly priorities, a monthly review and quarterly objectives, with every commitment given an owner and a date. Your weights. Markets and regions scored on weights leadership can move. The memo says which weight would change the answer. Your numbers. The data sits inside the page and every tab reads the same one, so two views never disagree. Your updates. An investor update is checked before it is sent. A number that isn&#x27;t in the metrics blocks it." width="100%"></picture>
+
+## Try it
+
+Open `docs/index.html` in a browser. It is a single static HTML file with no build step and no dependencies.
+
+CI checks the page with `python tools/check_page.py` and the images in this file with `python tools/readme_art.py --check`.
+
+Meridian Health Access and Halcyon Health Education do not exist, and every company and school figure is invented. The country and regional data is real and cited on the page.
+
+## The detail
+
+<details><summary><b>What this CEO office does, part by part</b></summary>
 
 The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and closes every loop after the meeting ends. Each row is part of that job, with a working example.
 
@@ -22,7 +44,9 @@ The CEO leads the company. The Chief of Staff makes the CEO's agenda happen and 
 | Strategic projects | A launch question taken from undefined to a researched decision and a plan with owners, ready to hand over. The hiring plan is tied to objectives. | [Research agenda to Execution](https://ferdinandozcc.github.io/ceo-office-toolkit/#agenda) |
 | Communication | A weekly note to the team in the CEO's voice, a monthly investor update checked against the numbers, and briefs for external calls. | [Company rhythm](https://ferdinandozcc.github.io/ceo-office-toolkit/#rhythm), [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors) |
 
-## A second company: an education group
+</details>
+
+<details><summary><b>A second company, an education group</b></summary>
 
 The same office runs a second fictional company, **Halcyon Health Education**, a group of four health and sport schools. Use the company selector at the top of the [live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/#schools).
 
@@ -34,7 +58,9 @@ The same office runs a second fictional company, **Halcyon Health Education**, a
 
 The school figures are invented. The regional data is real and cited on the page.
 
-## If you have five minutes
+</details>
+
+<details><summary><b>Seven things to open if you have five minutes</b></summary>
 
 1. Open the [Overview](https://ferdinandozcc.github.io/ceo-office-toolkit/) for the week at a glance.
 2. Open [Investors](https://ferdinandozcc.github.io/ceo-office-toolkit/#investors), change a number in the monthly update and press *Check before sending*. The update is blocked because the number is not in the metrics.
@@ -45,24 +71,9 @@ The school figures are invented. The regional data is real and cited on the page
 6. Switch to Halcyon Health Education and open [Portfolio review](https://ferdinandozcc.github.io/ceo-office-toolkit/#review). Every school has at least one measure below plan. The review with the director of Sport Science opens with student satisfaction, which is above plan, before three questions and one overdue commitment.
 7. Open [Where to open next](https://ferdinandozcc.github.io/ceo-office-toolkit/#expand) and set the weight on market size to 10. The recommendation changes from Andalucía to Región de Murcia, and the memo says so.
 
-## Opportunities, in four steps
+</details>
 
-The working tool for this tab is [bid-desk](https://github.com/ferdinandozcc/bid-desk), on real public tender data: requirements with quotes, solvency partners from award history, and contract obligations and spend tracked after the award.
-
-1. **Requirements against what we have today.** Each requirement is either in place, in progress or missing, with the cost and the days to close it. A gap that cannot close at least 10 days before the deadline makes the opportunity a no-go for this round, and the reason is recorded.
-2. **The maximum request.** Units in the plan × the rate the rules pay × the share the funder covers, capped by the rules. If the draft is below the maximum, the page says by how much, and how many more units would reach the cap.
-3. **Go or no-go.** The rule is agreed before anything is scored. Eligible in time, an expected value of at least $3,000 per day of effort, and enough team capacity.
-4. **Handover.** Each go becomes tasks with owners and dates, from closing the gaps to the kick-off with Operations after the award.
-
-## En español
-
-Cómo trabaja un Chief of Staff con la dirección, sobre dos empresas ficticias que se eligen arriba de la página.
-
-En la primera, una empresa de distribución sanitaria, están el ritmo de la compañía, la preparación de reuniones, los inversores, la integración de dos empresas adquiridas, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En la integración, cada empresa se sigue contra su plan de 100 días y cada sinergia contra el caso de la compra. En oportunidades, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy, se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
-
-La segunda es un grupo de cuatro escuelas de salud y deporte. Tiene la revisión mensual con cada director de escuela, preparada con las mismas métricas para todas, y la cuenta de resultados y el embudo de matrícula de cada escuela. También muestra qué hace un cambio de precio, las sinergias entre escuelas, lo que vale un alumno que vuelve para un segundo programa y dónde abrir el próximo centro con datos públicos reales de las 17 comunidades autónomas.
-
-## The data
+<details><summary><b>The data, and what is real in it</b></summary>
 
 Meridian Health Access does not exist. It aggregates medicine orders from health facilities in Africa to lower prices. Every company figure is invented. The country data in the market sizing is real (World Bank, 2023).
 
@@ -70,36 +81,19 @@ Halcyon Health Education does not exist either, and every school figure is inven
 
 Within each company, all tabs read the same data, so they never disagree with each other.
 
-## The strategic project, in five tabs
+</details>
 
-The question of the quarter is where to launch first. The answer the toolkit reaches is Nigeria and Kenya, subject to a registration check. Zambia and Rwanda are flagged because the year 3 plan would need too large a share of their market.
+<details><summary><b>En español</b></summary>
 
-| Tab | What it shows |
-|---|---|
-| 1 Research agenda | One prioritised list of strategic questions. Priority is value times urgency divided by effort. |
-| 2 Market sizing | Top-down and bottom-up sizing built independently, then compared. Every figure is tagged as evidence or assumption. |
-| 3 Country assessment | Seven countries scored on adjustable weights. Factors not yet validated are held neutral. |
-| 4 Decision paper | A one-page memo generated from the model, with the recommendation, evidence, sensitivity checks, risks and the decisions requested. |
-| 5 Execution | Workstreams with owners, milestones, dependencies and decision points, and a strategy scorecard against target. |
+Cómo trabaja un Chief of Staff con la dirección, sobre dos empresas ficticias que se eligen arriba de la página.
 
-## Method
+En la primera, una empresa de distribución sanitaria, están el ritmo de la compañía, la preparación de reuniones, los inversores, la integración de dos empresas adquiridas, un proyecto estratégico de principio a fin y una pestaña de oportunidades. En la integración, cada empresa se sigue contra su plan de 100 días y cada sinergia contra el caso de la compra. En oportunidades, cada convocatoria, licitación o alianza se contrasta con lo que la empresa tiene hoy, se calcula lo máximo que permiten las bases, se decide con una regla fijada de antemano y, si sale adelante, se entrega a Operaciones con responsables y fechas.
 
-- **Top-down** = population × health spending per head × medicines share × share bought by facilities we can serve.
-- **Bottom-up** = facilities signed up by year 3 × annual orders per facility, scaled by each country's spending per head against the median.
-- **Implied share** = bottom-up ÷ top-down. If the plan needs more than the cap (10% by default), the country is flagged: either the market is smaller than it looks or the plan is too ambitious there.
-- **Country score** = weighted average of factors scaled from 0 to 5. Regulatory ease and route to market stay at a neutral 3 until validated in country.
-- **Sensitivity** = the memo removes each evidence factor in turn and reports whether the top two countries change.
+La segunda es un grupo de cuatro escuelas de salud y deporte. Tiene la revisión mensual con cada director de escuela, preparada con las mismas métricas para todas, y la cuenta de resultados y el embudo de matrícula de cada escuela. También muestra qué hace un cambio de precio, las sinergias entre escuelas, lo que vale un alumno que vuelve para un segundo programa y dónde abrir el próximo centro con datos públicos reales de las 17 comunidades autónomas.
 
-## Data sources
+</details>
 
-- World Bank World Development Indicators, 2023: `SP.POP.TOTL`, `SH.XPD.CHEX.PC.CD`, `SH.XPD.OOPC.CH.ZS`, `SH.XPD.EHEX.CH.ZS`.
-- Vocational training (FP) students and private share by region, 2024-25 advance data from the Ministry of Education, as tabulated by CCOO Madrid (April 2026).
-- Population by region, INE, 1 January 2025 against 1 January 2024.
-- Nurses per 1,000 inhabitants by region, INE, Estadística de Profesionales Sanitarios Colegiados 2025.
-
-## Run it
-
-It is a single static HTML file with no build step and no dependencies. Open `docs/index.html` in a browser, or serve the `docs/` folder with GitHub Pages. CI runs `python tools/check_page.py`, which fails if a file the page points at is missing, if the link preview is missing, if an inline script doesn't parse or if the page stops saying its data is fictional.
+The four steps for opportunities, the strategic project tab by tab, the method and the data sources are in [DETAIL.md](DETAIL.md).
 
 ---
 
