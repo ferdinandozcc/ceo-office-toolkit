@@ -6,6 +6,8 @@ How a Chief of Staff runs a CEO's agenda, shown working on two fictional compani
 
 **[▶ Open the live demo](https://ferdinandozcc.github.io/ceo-office-toolkit/)** · no install, works on a phone · switch between the two companies at the top of the page
 
+**Related: [permeable](https://github.com/ferdinandozcc/permeable).** This toolkit takes the numbers in a decision paper as given and marks each one as evidence or assumption. permeable asks where one of those numbers comes from. It walks back from a number a company reports to its calculation, its data, the work that moves it and the team that does it, and it lists every question nobody has answered. The two share no code and use different fictional companies.
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/scorecard-dark.svg"><img src="docs/readme/scorecard-light.svg" alt="2 fictional companies, one CEO office, a health distributor and a group of 4 schools. 7 countries scored for the launch, on public data, with weights leadership can change. 2 acquired companies on a 100-day plan, 5 synergy lines against the deal case. 5 tenders and grants, go or no-go, by a rule agreed before anything is scored." width="100%"></picture>
 
 ## How it works
